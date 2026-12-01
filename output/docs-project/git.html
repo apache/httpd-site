@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="/css/apsite.css" rel="stylesheet" media="all" type="text/css" title="Main stylesheet">
+        <meta name="author" content="Documentation Group"><meta name="email" content="docs@httpd.apache.org">
+        <title>Git Workflow - The Apache HTTP Server Project</title>
+	<style>
+.headerlink {
+  visibility: hidden;
+}
+h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover > .headerlink, h5:hover > .headerlink, h6:hover > .headerlink, li:hover > .headerlink {
+  visibility: visible
+}
+	</style>
+    </head>
+    <body>
+        <div id="page-header">
+            <p class="menu">&nbsp;</p>
+            <p class="apache">&nbsp;</p>
+            <a href="/">
+            <img alt="Apache HTTP Server" src="/images/httpd_logo_wide.png" id="site-logo">
+            </a>
+            <a class="badge" href="https://www.apache.org/foundation/contributing.html">
+                <img src="https://www.apache.org/images/SupportApache-small.png" alt="Support Apache">
+            </a>
+            <button id="menu-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+        </div>
+        <div id="site-wrapper">
+        <div id="apmenu">
+	  <script src="https://www.apachecon.com/event-images/snippet.js"></script>
+	  <p style="margin-top: -10px;">
+	    <!-- Apachecon! -->
+	    <a class="acevent" data-format="wide" data-mode="light" data-width="160"></a>
+	  </p>
+	  <h1 id="essentials">Essentials<a class="headerlink" href="#essentials" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="/download.cgi">Download!</a></li>
+	    <li><a href="/ABOUT_APACHE.html">About</a></li>
+	    <li><a href="https://www.apache.org/licenses/">License</a></li>
+	    <li><a href="https://wiki.apache.org/httpd/FAQ">FAQ</a></li>
+	    <li><a href="/security_report.html">Security Reports</a></li>
+	  </ul>
+	  <h1 id="source-repositories">Source Repositories<a class="headerlink" href="#source-repositories" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="/dev/devnotes.html">General Information</a></li>
+	    <li><a href="https://svn.apache.org/viewvc/httpd/httpd/trunk/">Trunk</a></li>
+	    <li><a href="https://svn.apache.org/viewvc/httpd/httpd/branches/2.4.x/">2.4</a></li>
+	  </ul>
+	  <h1 id="documentation"><a href="/docs/">Documentation</a><a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="/docs/2.4/">Version 2.4</a></li>
+	    <li><a href="/docs/trunk/">Trunk (dev)</a></li>
+	    <li><a href="https://wiki.apache.org/httpd/">Wiki</a></li>
+	  </ul>
+	  <h1 id="get-involved"><a href="/contribute/">Get Involved</a><a class="headerlink" href="#get-involved" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="/lists.html">Mailing Lists</a></li>
+	    <li><a href="/bug_report.html">Bug Reports</a></li>
+	    <li><a href="/dev/">Developer Info</a></li>
+	    <li><a href="/support.html">User Support</a></li>
+	  </ul>
+	  <h1 id="subprojects">Subprojects<a class="headerlink" href="#subprojects" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="/docs-project/">Docs</a></li>
+	    <li><a href="/test/">Test</a></li>
+	    <li><a href="/test/flood/">Flood</a></li>
+	    <li><a href="/modules">Modules</a></li>
+	    <li><a href="/mod_fcgid/">mod_fcgid</a></li>
+	  </ul>
+	  <h1 id="related-projects">Related Projects<a class="headerlink" href="#related-projects" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="https://trafficserver.apache.org/">Apache Traffic Server</a></li>
+	    <li><a href="https://trafficcontrol.apache.org/">Apache Traffic Control</a></li>
+	    <li><a href="https://tomcat.apache.org/">Tomcat</a></li>
+	    <li><a href="https://apr.apache.org/">APR</a></li>
+	    <li><a href="https://perl.apache.org/">mod_perl</a></li>
+	  </ul>
+	  <h1 id="miscellaneous">Miscellaneous<a class="headerlink" href="#miscellaneous" title="Permanent link">&para;</a></h1>
+	  <ul>
+	    <li><a href="/contributors/">Contributors</a></li>
+	    <li><a href="https://www.apache.org/foundation/thanks.html">Thanks!</a></li>
+	    <li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+	    <li><a href="https://www.apache.org/foundation/policies/privacy.html">Privacy</a></li>
+	  </ul>
+        </div>
+        <!-- RIGHT SIDE INFORMATION -->
+        <div id="apcontents">
+    <h1 id="git-workflow">Git Workflow<a class="headerlink" href="#git-workflow" title="Permalink">&para;</a></h1>
+<p>The Apache HTTP Server documentation lives in the same Git repository
+as the server source code, at
+<a href="https://github.com/apache/httpd">github.com/apache/httpd</a>. This page
+walks you through checking out the docs, setting up the build tools,
+and submitting your changes as a pull request.</p>
+<p>If you're new to Git, don't worry &mdash; the commands below are all you need
+to get started.</p>
+<h2 id="checking-out-the-repository">Checking Out the Repository<a class="headerlink" href="#checking-out-the-repository" title="Permalink">&para;</a></h2>
+<p>There are two active branches:</p>
+<ul>
+<li><strong>trunk</strong> &mdash; the development branch (next release)</li>
+<li><strong>2.4.x</strong> &mdash; the current stable release</li>
+</ul>
+<p>We recommend a separate working tree for each branch. First, clone the
+repository as <code>httpd-trunk</code>:</p>
+<pre><code>git clone https://github.com/apache/httpd.git httpd-trunk
+</code></pre>
+<p>Then make a second clone called <code>httpd-2.4</code> and switch it to the 2.4.x
+branch:</p>
+<pre><code>git clone https://github.com/apache/httpd.git httpd-2.4
+cd httpd-2.4
+git checkout 2.4.x
+</code></pre>
+<p>Having both lets you submit pull requests against either branch. Most
+documentation changes should target <strong>trunk</strong> first, then be backported
+to 2.4.x if applicable.</p>
+<h2 id="getting-the-build-tools">Getting the Build Tools<a class="headerlink" href="#getting-the-build-tools" title="Permalink">&para;</a></h2>
+<p>The documentation build tools are kept separately, in Subversion. In
+<strong>each</strong> of your two trees, check them out into <code>docs/manual/build</code>:</p>
+<pre><code>cd httpd-trunk/docs/manual
+svn co https://svn.apache.org/repos/asf/httpd/docs-build/trunk build
+
+cd httpd-2.4/docs/manual
+svn co https://svn.apache.org/repos/asf/httpd/docs-build/trunk build
+</code></pre>
+<p>See <a href="docsformat.html">Documentation Format and Build</a> for how to use
+them.</p>
+<h2 id="repository-layout">Repository Layout<a class="headerlink" href="#repository-layout" title="Permalink">&para;</a></h2>
+<p>Once you have a checkout, you'll find the documentation source under
+<code>docs/manual/</code>. Here's what lives where:</p>
+<ul>
+<li><strong><code>mod/</code></strong> &mdash; module reference pages (one <code>.xml</code> per module)</li>
+<li><strong><code>howto/</code></strong> &mdash; tutorial-style how-to guides</li>
+<li><strong><code>vhosts/</code></strong> &mdash; virtual host documentation</li>
+<li><strong><code>rewrite/</code></strong> &mdash; mod_rewrite guide and recipes</li>
+<li><strong><code>misc/</code></strong> &mdash; miscellaneous reference pages</li>
+<li><strong><code>faq/</code></strong> &mdash; frequently asked questions</li>
+<li><strong><code>ssl/</code></strong> &mdash; SSL/TLS documentation</li>
+<li><strong><code>programs/</code></strong> &mdash; httpd support programs documentation</li>
+<li><strong><code>style/</code></strong> &mdash; DTD, XSL, CSS (build system &mdash; don't edit unless you
+know what you're doing)</li>
+<li><strong><code>build/</code></strong> &mdash; the build tools you checked out above</li>
+<li><strong><code>.xml</code> files</strong> &mdash; the source you edit</li>
+<li><strong><code>.xml.meta</code></strong> &mdash; auto-generated metadata (don't edit)</li>
+<li><strong><code>.html.*</code> files</strong> &mdash; auto-generated HTML output (don't edit)</li>
+</ul>
+<h3 id="autogenerated">What's Auto-Generated?<a class="headerlink" href="#autogenerated" title="Permalink">&para;</a></h3>
+<p>Several file types in the tree are build output &mdash; never edit these
+directly:</p>
+<ul>
+<li><strong><code>.html</code> and <code>.html.*</code> files</strong> &mdash; generated HTML output for each
+language. These are rebuilt from the <code>.xml</code> source.</li>
+<li><strong><code>.xml.meta</code> files</strong> &mdash; generated by the build system to track
+translation status and revision info.</li>
+<li><strong><code>allmodules.xml</code></strong> &mdash; auto-generated when adding new modules.</li>
+</ul>
+<p><strong>Only edit <code>.xml</code> source files.</strong> Everything else is derived from them.</p>
+<h2 id="submitting-a-pull-request">Submitting a Pull Request<a class="headerlink" href="#submitting-a-pull-request" title="Permalink">&para;</a></h2>
+<p>Changes are submitted as pull requests against
+<a href="https://github.com/apache/httpd">github.com/apache/httpd</a>.</p>
+<h3 id="1-fork-the-repository">1. Fork the Repository<a class="headerlink" href="#1-fork-the-repository" title="Permalink">&para;</a></h3>
+<p>On GitHub, fork <a href="https://github.com/apache/httpd">apache/httpd</a> to your
+own account, then add your fork as a remote in your checkout:</p>
+<pre><code>git remote add fork https://github.com/YOUR-USERNAME/httpd.git
+</code></pre>
+<h3 id="2-update-your-checkout-and-create-a-branch">2. Update Your Checkout and Create a Branch<a class="headerlink" href="#2-update-your-checkout-and-create-a-branch" title="Permalink">&para;</a></h3>
+<p>Always pull the latest changes before you start editing, then create a
+branch for your work:</p>
+<pre><code>git pull
+git checkout -b fix-proxy-example
+</code></pre>
+<h3 id="3-edit-the-documentation">3. Edit the Documentation<a class="headerlink" href="#3-edit-the-documentation" title="Permalink">&para;</a></h3>
+<p>Documentation files are in the <code>docs/manual/</code> subdirectory. Find the
+file you want to change, make your edits, and save.</p>
+<h3 id="4-commit-and-push">4. Commit and Push<a class="headerlink" href="#4-commit-and-push" title="Permalink">&para;</a></h3>
+<pre><code>git add docs/manual/mod/mod_rewrite.xml
+git commit -m "mod_rewrite: clarify RewriteRule flags example"
+git push fork fix-proxy-example
+</code></pre>
+<h3 id="5-open-the-pull-request">5. Open the Pull Request<a class="headerlink" href="#5-open-the-pull-request" title="Permalink">&para;</a></h3>
+<p>Open a pull request against
+<a href="https://github.com/apache/httpd">apache/httpd</a>. After you push, GitHub
+shows a "Compare &amp; pull request" button on your fork's page; click it.</p>
+<p>At the top of the pull request form are two dropdowns: <strong>base</strong> (the
+branch your change goes <em>into</em>) and <strong>compare</strong> (your branch). Set
+<strong>base</strong> to:</p>
+<ul>
+<li><strong><code>trunk</code></strong> &mdash; for most changes. This is the default.</li>
+<li><strong><code>2.4.x</code></strong> &mdash; if your change only applies to the 2.4 release.</li>
+</ul>
+<p>In the description, include:</p>
+<ul>
+<li>A brief description of what you changed and why</li>
+<li>Whether it should also be backported to 2.4.x</li>
+<li>A reference to the Bugzilla ticket, if there is one</li>
+</ul>
+<h3 id="sending-a-pull-request-to-the-24x-branch">Sending a Pull Request to the 2.4.x Branch<a class="headerlink" href="#sending-a-pull-request-to-the-24x-branch" title="Permalink">&para;</a></h3>
+<p>If your change is only for 2.4.x, do the work in your <code>httpd-2.4</code> tree,
+which already has the <code>2.4.x</code> branch checked out. Create your branch
+from there, so it starts from 2.4.x rather than trunk:</p>
+<pre><code>cd httpd-2.4
+git checkout 2.4.x
+git pull
+git checkout -b fix-2.4-proxy-example
+</code></pre>
+<p>Edit, commit, and push as above:</p>
+<pre><code>git push fork fix-2.4-proxy-example
+</code></pre>
+<p>When you open the pull request, change the <strong>base</strong> dropdown from
+<code>trunk</code> to <strong><code>2.4.x</code></strong>. Check the list of commits and files GitHub
+shows you: it should contain only your change. If it shows hundreds of
+unrelated commits, the base is set to the wrong branch.</p>
+<p>You can also go straight to a pull request form with the right base
+using a URL like this (replace <code>YOUR-USERNAME</code> and the branch name):</p>
+<pre><code>https://github.com/apache/httpd/compare/2.4.x...YOUR-USERNAME:fix-2.4-proxy-example
+</code></pre>
+<p>If you use the <a href="https://cli.github.com/">GitHub CLI</a>, pass the base
+branch with <code>--base</code>:</p>
+<pre><code>gh pr create --repo apache/httpd --base 2.4.x
+</code></pre>
+<h2 id="backporting">Backporting a Change to 2.4.x (for Committers)<a class="headerlink" href="#backporting" title="Permalink">&para;</a></h2>
+<p>Most documentation changes land on <strong>trunk</strong> first. If a merged trunk
+change also applies to 2.4, a committer brings it over to the <code>2.4.x</code>
+branch with <code>git cherry-pick</code>, which copies a commit from one branch
+onto another.</p>
+<h3 id="1-find-the-commit">1. Find the Commit<a class="headerlink" href="#1-find-the-commit" title="Permalink">&para;</a></h3>
+<p>After the pull request is merged into trunk, note the commit hash. You
+can find it on the pull request page (the "merged commit" link), or in
+your trunk tree:</p>
+<pre><code>cd httpd-trunk
+git pull
+git log --oneline -- docs/manual/mod/mod_rewrite.xml
+</code></pre>
+<p>If the pull request was merged as several commits rather than squashed
+into one, note each of them, oldest first.</p>
+<h3 id="2-cherry-pick-it-onto-24x">2. Cherry-Pick It onto 2.4.x<a class="headerlink" href="#2-cherry-pick-it-onto-24x" title="Permalink">&para;</a></h3>
+<p>In your <code>httpd-2.4</code> tree, fetch the latest trunk commits and
+cherry-pick:</p>
+<pre><code>cd httpd-2.4
+git checkout 2.4.x
+git pull
+git fetch origin trunk
+git cherry-pick -x abc1234
+</code></pre>
+<p>The <code>-x</code> option adds a "(cherry picked from commit abc1234)" line to
+the commit message, so anyone can trace the backport to the original
+trunk change. For several commits, list them in order:
+<code>git cherry-pick -x abc1234 def5678</code>.</p>
+<h3 id="3-resolve-conflicts-if-any">3. Resolve Conflicts, If Any<a class="headerlink" href="#3-resolve-conflicts-if-any" title="Permalink">&para;</a></h3>
+<p>The 2.4 version of a file may differ from trunk, for example where a
+section documents a feature that only exists in trunk. If the
+cherry-pick stops with a conflict, edit the affected files to keep
+what's right for 2.4, then:</p>
+<pre><code>git add docs/manual/mod/mod_rewrite.xml
+git cherry-pick --continue
+</code></pre>
+<p>To give up and start over, run <code>git cherry-pick --abort</code>.</p>
+<h3 id="4-validate-and-push">4. Validate and Push<a class="headerlink" href="#4-validate-and-push" title="Permalink">&para;</a></h3>
+<p>Rebuild and validate the 2.4 docs (see
+<a href="docsformat.html">Documentation Format and Build</a>), then push:</p>
+<pre><code>git push origin 2.4.x
+</code></pre>
+<p>If you'd rather have the backport reviewed first, push the result to a
+branch on your fork and open a pull request with <strong>base</strong> set to
+<code>2.4.x</code> instead, as described above.</p>
+<h2 id="tips">Tips<a class="headerlink" href="#tips" title="Permalink">&para;</a></h2>
+<ul>
+<li><strong>Name your branches descriptively</strong> &mdash; <code>fix-proxy-example</code> is more
+helpful than <code>patch-1</code>.</li>
+<li><strong>Keep pull requests focused</strong> &mdash; one logical change per PR is easier
+to review.</li>
+<li><strong>Check your XML</strong> &mdash; run the validation targets before submitting
+(see <a href="docsformat.html">documentation format</a>).</li>
+<li><strong>Don't worry about being perfect</strong> &mdash; we're happy to work with you
+on revisions.</li>
+</ul>
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permalink">&para;</a></h2>
+<ul>
+<li><a href="docsformat.html">Documentation Format and Build</a> &mdash; how to validate
+and build the docs locally</li>
+<li><a href="style-guide.html">Style Guide</a> &mdash; markup and prose conventions</li>
+<li><a href="tools.html">Tools for Contributors</a> &mdash; recommended editors and
+utilities</li>
+</ul>
+
+            <!-- FOOTER -->
+            <div id="footer">
+	      <p>Copyright &copy; 1997-2026 The Apache Software Foundation.<br>
+		Apache HTTP Server, Apache, the Apache logo and the Apache HTTP Server logo are
+ either registered trademarks or trademarks of The Apache Software Foundation in the United States
+ and other countries.</p>
+            </div>
+        </div>
+        </div><!-- /#site-wrapper -->
+        <script>
+        (function() {
+            var toggle = document.getElementById('menu-toggle');
+            var menu = document.getElementById('apmenu');
+            if (toggle && menu) {
+                toggle.addEventListener('click', function() {
+                    menu.classList.toggle('open');
+                });
+            }
+        })();
+        </script>
+    </body>
+</html>

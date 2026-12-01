@@ -100,10 +100,9 @@ non-English-speaking administrators worldwide.</p>
 There may already be a team for your language who can help coordinate.</li>
 </ol>
 <h2 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permalink">&para;</a></h2>
-<h3 id="1-set-up-your-svn-checkout">1. Set Up Your SVN Checkout<a class="headerlink" href="#1-set-up-your-svn-checkout" title="Permalink">&para;</a></h3>
-<p>Check out the documentation source:</p>
-<pre><code>svn checkout https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs httpd-trunk-docs
-</code></pre>
+<h3 id="1-set-up-your-checkout">1. Set Up Your Checkout<a class="headerlink" href="#1-set-up-your-checkout" title="Permalink">&para;</a></h3>
+<p>Check out the documentation source and build tools as described in the
+<a href="git.html">Git workflow</a> page.</p>
 <p>Start your translations in <strong>trunk</strong>. Changes can be backported to the
 2.4.x branch afterward.</p>
 <h3 id="2-choose-a-file-to-translate">2. Choose a File to Translate<a class="headerlink" href="#2-choose-a-file-to-translate" title="Permalink">&para;</a></h3>
@@ -150,8 +149,9 @@ without word spacing, like Chinese and Japanese.)</p>
 </li>
 </ul>
 <h3 id="5-submit-your-translation">5. Submit Your Translation<a class="headerlink" href="#5-submit-your-translation" title="Permalink">&para;</a></h3>
-<p>Send your completed file (or a patch) to <code>docs@httpd.apache.org</code>. A
-committer will review it and add it to the repository. Over time, you
+<p>Open a pull request against
+<a href="https://github.com/apache/httpd">apache/httpd</a> with your new file (see
+the <a href="git.html">Git workflow</a>). A committer will review it and merge it. Over time, you
 may gain commit access yourself.</p>
 <h2 id="review-standards">Review Standards<a class="headerlink" href="#review-standards" title="Permalink">&para;</a></h2>
 <p>Because the development team can't easily verify non-English content, we
@@ -180,23 +180,22 @@ get documented, examples get improved. As a translator, you need to:</p>
 <li>Verify your work builds correctly</li>
 </ol>
 <h3 id="set-up-your-working-environment">Set Up Your Working Environment<a class="headerlink" href="#set-up-your-working-environment" title="Permalink">&para;</a></h3>
-<p>Check out both active branches:</p>
-<pre><code>svn checkout https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs httpd-trunk
-svn checkout https://svn.apache.org/repos/asf/httpd/httpd/branches/2.4.x/docs httpd-2.4
+<p>Check out both active branches, <code>httpd-trunk</code> and <code>httpd-2.4</code>, as
+described in the <a href="git.html">Git workflow</a> page.</p>
+<h3 id="track-changes-with-git">Track Changes with Git<a class="headerlink" href="#track-changes-with-git" title="Permalink">&para;</a></h3>
+<p>The simplest way to see what's changed since a known commit is
+<code>git diff</code> between commits. If you noted that you last synchronized
+your translation at commit <code>abc1234</code>, you can see all changes since then:</p>
+<pre><code>git log abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
+git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 </code></pre>
-<h3 id="track-changes-with-svn">Track Changes with SVN<a class="headerlink" href="#track-changes-with-svn" title="Permalink">&para;</a></h3>
-<p>The simplest way to see what's changed since a known revision is
-<code>svn diff</code> between revisions. If you noted that you last synchronized
-your translation at revision 1900000, you can see all changes since then:</p>
-<pre><code>svn log -r 1900000:HEAD docs/manual/mod/mod_rewrite.xml
-svn diff -r 1900000:HEAD docs/manual/mod/mod_rewrite.xml
-</code></pre>
-<p><strong>Tip:</strong> Note the current revision number each time you finish updating
-a translation. Add it as a comment at the top of your translated file:</p>
-<pre><code>&lt;!-- English Revision: 1912345 --&gt;
+<p><strong>Tip:</strong> Note the current commit each time you finish updating a
+translation (<code>git log -1 --format=%h -- docs/manual/mod/mod_rewrite.xml</code>).
+Add it as a comment at the top of your translated file:</p>
+<pre><code>&lt;!-- English Revision: abc1234 --&gt;
 </code></pre>
 <p>This makes it easy to check what's changed next time:</p>
-<pre><code>svn diff -r 1912345:HEAD docs/manual/mod/mod_rewrite.xml
+<pre><code>git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 </code></pre>
 <h3 id="update-your-translation">Update Your Translation<a class="headerlink" href="#update-your-translation" title="Permalink">&para;</a></h3>
 <p>With the diff output showing what changed in the English source, apply
@@ -215,17 +214,15 @@ the equivalent changes to your translated file. Focus on:</p>
 </code></pre>
 <p>Open the generated HTML in a browser to review the final result.</p>
 <h3 id="submit-your-updates">Submit Your Updates<a class="headerlink" href="#submit-your-updates" title="Permalink">&para;</a></h3>
-<p>Send your updated files as a patch:</p>
-<pre><code>svn diff &gt; translation-update.patch
-</code></pre>
-<p>Email the patch to <code>docs@httpd.apache.org</code>, or attach it to a
-<a href="https://bz.apache.org/bugzilla/">Bugzilla ticket</a>.</p>
+<p>Commit your updated files on a branch and open a pull request against
+<a href="https://github.com/apache/httpd">apache/httpd</a>, as described in the
+<a href="git.html">Git workflow</a>.</p>
 <h3 id="staying-in-sync">Staying in Sync<a class="headerlink" href="#staying-in-sync" title="Permalink">&para;</a></h3>
 <p>A few habits that make maintenance easier:</p>
 <ul>
 <li><strong>Update regularly</strong> &mdash; small, frequent updates are much easier than
 catching up after months of changes.</li>
-<li><strong>Watch the commits list</strong> &mdash; subscribe to the svn commits to see
+<li><strong>Watch the commits list</strong> &mdash; subscribe to the commits list to see
 documentation changes as they happen.</li>
 <li><strong>Coordinate with other translators</strong> &mdash; if there are multiple people
 working on your language, divide the work and communicate via the

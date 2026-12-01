@@ -120,13 +120,12 @@ ensures consistent HTML output across all contributors.</p>
 <h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink">&para;</a></h3>
 <ul>
 <li>Java 8 or later (JRE or JDK)</li>
-<li>An SVN checkout of the docs (see <a href="svn.html">SVN workflow</a>)</li>
+<li>A Git checkout of the docs, with the build tools checked out into
+<code>docs/manual/build</code> (see <a href="git.html">Git workflow</a>)</li>
 </ul>
 <h3 id="build-steps">Build Steps<a class="headerlink" href="#build-steps" title="Permalink">&para;</a></h3>
 <p>From your checkout:</p>
-<pre><code>cd docs/manual
-svn co https://svn.apache.org/repos/asf/httpd/docs-build/trunk build
-cd build
+<pre><code>cd docs/manual/build
 ./build.sh all
 </code></pre>
 <p>The <code>all</code> target builds documentation for all available languages. To
@@ -146,23 +145,23 @@ already have it, download <code>vnu.jar</code> into the <code>build/</code> dire
 <pre><code>curl -L -o vnu.jar https://github.com/validator/validator/releases/download/latest/vnu.jar
 </code></pre>
 <p>See <a href="https://github.com/validator/validator">https://github.com/validator/validator</a> for details.</p>
-<p>Before submitting a patch, validate your XML and the generated HTML:</p>
+<p>Before opening a pull request, validate your XML and the generated HTML:</p>
 <pre><code>./build.sh validate-xml
 ./build.sh validate-xhtml
 </code></pre>
 <p>These checks will catch malformed XML, broken cross-references, and
-invalid HTML output. Please run them before sending patches &mdash; it saves
+invalid HTML output. Please run them before opening a pull request &mdash; it saves
 everyone time.</p>
 <h2 id="special-files">Special Files<a class="headerlink" href="#special-files" title="Permalink">&para;</a></h2>
 <p>When adding a new module, the build process generates entries in
 <code>mod/allmodules.xml</code> and creates accompanying metafiles. This step
 requires a working Perl installation. If you don't have Perl available,
-just note this in your patch submission and someone on the team will
+just note this in your pull request and someone on the team will
 handle it.</p>
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permalink">&para;</a></h2>
 <ul>
 <li><a href="style-guide.html">Style Guide</a> &mdash; markup conventions and prose style</li>
-<li><a href="svn.html">SVN Workflow</a> &mdash; checking out and submitting patches</li>
+<li><a href="git.html">Git Workflow</a> &mdash; checking out and submitting pull requests</li>
 <li><a href="tools.html">Tools for Contributors</a> &mdash; editors and validation tools</li>
 </ul>
 

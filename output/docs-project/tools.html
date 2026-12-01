@@ -89,8 +89,8 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
         <div id="apcontents">
     <h1 id="tools-for-contributors">Tools for Contributors<a class="headerlink" href="#tools-for-contributors" title="Permalink">&para;</a></h1>
 <p>You don't need much to contribute to the Apache HTTP Server
-documentation &mdash; a text editor and SVN will get you started. But the
-right tools can make the workflow smoother, especially if XML or SVN
+documentation &mdash; a text editor and Git will get you started. But the
+right tools can make the workflow smoother, especially if XML or Git
 are new to you.</p>
 <p>Everything here is optional. Use whatever works for you.</p>
 <h2 id="text-editors">Text Editors<a class="headerlink" href="#text-editors" title="Permalink">&para;</a></h2>
@@ -109,23 +109,20 @@ and completion for Vim users.</li>
 <li><strong>Any editor</strong> &mdash; the XML format is readable plain text. If you're
 comfortable in your editor, it will work fine.</li>
 </ul>
-<h2 id="svn-clients">SVN Clients<a class="headerlink" href="#svn-clients" title="Permalink">&para;</a></h2>
-<p>The command-line <code>svn</code> client is what most contributors use, and it's
-what our workflow documentation assumes. It's available on all platforms:</p>
+<h2 id="version-control-clients">Version Control Clients<a class="headerlink" href="#version-control-clients" title="Permalink">&para;</a></h2>
+<p>The documentation source is in Git. The build tools are still checked
+out from Subversion, so you'll need both clients:</p>
 <ul>
-<li><strong>Command-line svn</strong> (recommended) &mdash; ships with most Linux
-distributions. On macOS, install via Homebrew (<code>brew install svn</code>). On
-Windows, available via
-<a href="https://sliksvn.com/">SlikSVN</a> or
-<a href="https://tortoisesvn.net/">TortoiseSVN</a> (which includes command-line
-tools).</li>
-<li><strong>TortoiseSVN</strong> (Windows) &mdash; integrates with Windows Explorer. Good if
-you prefer a GUI, but command-line is still recommended for generating
-patches.</li>
-<li><strong>svnX</strong> (macOS) &mdash; a macOS GUI for SVN. Useful for browsing history
-and viewing diffs visually.</li>
+<li><strong>Command-line git</strong> (recommended) &mdash; what our workflow documentation
+assumes. Ships with most Linux distributions; on macOS, install via
+Homebrew (<code>brew install git</code>) or the Xcode command-line tools; on
+Windows, use <a href="https://gitforwindows.org/">Git for Windows</a>.</li>
+<li><strong>Command-line svn</strong> &mdash; needed once per tree, to check out the build
+tools. On macOS, install via Homebrew (<code>brew install svn</code>). On
+Windows, available via <a href="https://sliksvn.com/">SlikSVN</a> or
+<a href="https://tortoisesvn.net/">TortoiseSVN</a>.</li>
 </ul>
-<p>See the <a href="svn.html">SVN workflow page</a> for checkout and patch
+<p>See the <a href="git.html">Git workflow page</a> for checkout and pull request
 instructions.</p>
 <h2 id="xml-validation">XML Validation<a class="headerlink" href="#xml-validation" title="Permalink">&para;</a></h2>
 <p>Always validate your XML before submitting. Malformed XML breaks the
@@ -172,7 +169,7 @@ unaffected.</p>
 <h2 id="diff-and-merge-tools">Diff and Merge Tools<a class="headerlink" href="#diff-and-merge-tools" title="Permalink">&para;</a></h2>
 <p>For comparing revisions and reviewing changes:</p>
 <ul>
-<li><strong>svn diff</strong> &mdash; built into SVN, always available. Produces unified
+<li><strong>git diff</strong> &mdash; built into Git, always available. Produces unified
 diffs on the command line.</li>
 <li><strong>Meld</strong> &mdash; visual three-way diff/merge tool. Free, cross-platform.
 Excellent for comparing your translation against updated English
@@ -228,7 +225,7 @@ content or checking cross-references.</p>
 </tr>
 <tr>
 <td>Version control</td>
-<td>Command-line svn</td>
+<td>Command-line git (plus svn for the build tools)</td>
 </tr>
 <tr>
 <td>Validating XML</td>
@@ -240,7 +237,7 @@ content or checking cross-references.</p>
 </tr>
 <tr>
 <td>Comparing changes</td>
-<td>svn diff, Meld, or vimdiff</td>
+<td>git diff, Meld, or vimdiff</td>
 </tr>
 <tr>
 <td>Testing regex</td>

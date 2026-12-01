@@ -97,17 +97,15 @@ httpd. For configuration help, see the
 <a href="../userslist.html">Users mailing list</a>.</p>
 <h2 id="before-you-start">Before You Start<a class="headerlink" href="#before-you-start" title="Permalink">&para;</a></h2>
 <ul>
-<li><strong>No ICLA or ASF account is needed</strong> to submit documentation patches.
+<li><strong>No ICLA or ASF account is needed</strong> to submit documentation changes.
 Anyone can contribute.</li>
-<li><strong>The GitHub mirror</strong> (github.com/apache/httpd) is read-only &mdash; do NOT
-open pull requests there. They won't be reviewed. Patches go through
-SVN and the mailing list.</li>
-<li><strong>Patches sent to the mailing list</strong> are typically reviewed within a
-few days.</li>
+<li><strong>Changes are submitted as pull requests</strong> to
+<a href="https://github.com/apache/httpd">github.com/apache/httpd</a>.</li>
+<li><strong>Pull requests</strong> are typically reviewed within a few days.</li>
 </ul>
 <h2 id="ways-to-contribute">Ways to Contribute<a class="headerlink" href="#ways-to-contribute" title="Permalink">&para;</a></h2>
 <p>There's something for every skill level:</p>
-<h3 id="quick-wins-no-svn-needed">Quick Wins (no SVN needed)<a class="headerlink" href="#quick-wins-no-svn-needed" title="Permalink">&para;</a></h3>
+<h3 id="quick-wins-no-checkout-needed">Quick Wins (no checkout needed)<a class="headerlink" href="#quick-wins-no-checkout-needed" title="Permalink">&para;</a></h3>
 <ul>
 <li><strong>Report a problem</strong> &mdash; <a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Open a Bugzilla
 ticket</a>
@@ -119,23 +117,23 @@ idea.</li>
 weigh in on ongoing discussions.</li>
 </ul>
 <h3 id="fast-path-for-small-fixes">Fast Path for Small Fixes<a class="headerlink" href="#fast-path-for-small-fixes" title="Permalink">&para;</a></h3>
-<p>You don't need SVN to report a problem or suggest a fix. For typos or
+<p>You don't need a checkout to report a problem or suggest a fix. For typos or
 small corrections, just describe the fix in an email to
 <code>docs@httpd.apache.org</code>, or open a Bugzilla ticket with the corrected
 text. A committer will apply it for you.</p>
-<p>For anything more than a sentence or two, the SVN patch workflow
+<p>For anything more than a sentence or two, a pull request
 (described below) is preferred &mdash; it gives reviewers the full context of
 your change.</p>
-<h3 id="fix-and-improve-svn-patch-workflow">Fix and Improve (SVN patch workflow)<a class="headerlink" href="#fix-and-improve-svn-patch-workflow" title="Permalink">&para;</a></h3>
+<h3 id="fix-and-improve-pull-requests">Fix and Improve (pull requests)<a class="headerlink" href="#fix-and-improve-pull-requests" title="Permalink">&para;</a></h3>
 <ul>
 <li>Fix typos, broken examples, or unclear explanations.</li>
 <li>Add missing configuration examples.</li>
 <li>Update outdated information.</li>
 <li>Improve the documentation for a module you know well.</li>
 </ul>
-<p>For these, you'll check out the docs from SVN, make your changes, and
-send us a patch. See our <a href="svn.html">SVN workflow guide</a> for step-by-step
-instructions &mdash; it's straightforward even if you haven't used SVN before.</p>
+<p>For these, you'll check out the docs with Git, make your changes, and
+open a pull request. See our <a href="git.html">Git workflow guide</a> for step-by-step
+instructions &mdash; it's straightforward even if you haven't used Git before.</p>
 <h3 id="larger-contributions">Larger Contributions<a class="headerlink" href="#larger-contributions" title="Permalink">&para;</a></h3>
 <ul>
 <li>Write a new how-to or tutorial.</li>
@@ -150,7 +148,7 @@ before investing a lot of time.</p>
 <ol>
 <li><strong>Subscribe to the mailing list</strong> &mdash; Send email to
 <a href="mailto:docs-subscribe@httpd.apache.org">docs-subscribe@httpd.apache.org</a>.</li>
-<li><strong>Check out the source</strong> &mdash; Follow our <a href="svn.html">SVN instructions</a>.</li>
+<li><strong>Check out the source</strong> &mdash; Follow our <a href="git.html">Git instructions</a>.</li>
 <li><strong>Learn the format</strong> &mdash; Read about the
 <a href="docsformat.html">documentation XML format</a> and the
 <a href="style-guide.html">style guide</a>.</li>
@@ -160,11 +158,15 @@ editor and workflow recommendations.</li>
 <h2 id="submitting-your-work">Submitting Your Work<a class="headerlink" href="#submitting-your-work" title="Permalink">&para;</a></h2>
 <p>The standard workflow is:</p>
 <ol>
-<li>Make your changes in your SVN checkout.</li>
-<li>Run <code>svn diff &gt; my-changes.patch</code> to create a patch file.</li>
-<li>Send the patch to <code>docs@httpd.apache.org</code>, or attach it to a
-<a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Bugzilla ticket</a>.</li>
-<li>Include a brief description of what you changed and why.</li>
+<li>Make your changes on a branch in your Git checkout.</li>
+<li>Push the branch to your fork of
+<a href="https://github.com/apache/httpd">apache/httpd</a>.</li>
+<li>Open a pull request against apache/httpd, including a brief
+description of what you changed and why. Set the <strong>base</strong> branch to
+<code>trunk</code>, or to <code>2.4.x</code> if your change is only for 2.4 (see
+<a href="git.html">Sending a Pull Request to the 2.4.x Branch</a>).</li>
+<li>Reference the <a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Bugzilla ticket</a>,
+if there is one.</li>
 </ol>
 <p>Don't worry about getting everything perfect on the first try. We review
 all contributions and are happy to help you iterate.</p>
