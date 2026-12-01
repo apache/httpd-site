@@ -17,11 +17,10 @@ Before you begin, please:
 
 ## Getting Started
 
-### 1. Set Up Your SVN Checkout
+### 1. Set Up Your Checkout
 
-Check out the documentation source:
-
-    svn checkout https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs httpd-trunk-docs
+Check out the documentation source and build tools as described in the
+[Git workflow](git.html) page.
 
 Start your translations in **trunk**. Changes can be backported to the
 2.4.x branch afterward.
@@ -70,8 +69,9 @@ Open the new file in your editor and:
 
 ### 5. Submit Your Translation
 
-Send your completed file (or a patch) to `docs@httpd.apache.org`. A
-committer will review it and add it to the repository. Over time, you
+Open a pull request against
+[apache/httpd](https://github.com/apache/httpd) with your new file (see
+the [Git workflow](git.html)). A committer will review it and merge it. Over time, you
 may gain commit access yourself.
 
 ## Review Standards
@@ -109,28 +109,27 @@ get documented, examples get improved. As a translator, you need to:
 
 ### Set Up Your Working Environment
 
-Check out both active branches:
+Check out both active branches, `httpd-trunk` and `httpd-2.4`, as
+described in the [Git workflow](git.html) page.
 
-    svn checkout https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs httpd-trunk
-    svn checkout https://svn.apache.org/repos/asf/httpd/httpd/branches/2.4.x/docs httpd-2.4
+### Track Changes with Git
 
-### Track Changes with SVN
+The simplest way to see what's changed since a known commit is
+`git diff` between commits. If you noted that you last synchronized
+your translation at commit `abc1234`, you can see all changes since then:
 
-The simplest way to see what's changed since a known revision is
-`svn diff` between revisions. If you noted that you last synchronized
-your translation at revision 1900000, you can see all changes since then:
+    git log abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
+    git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 
-    svn log -r 1900000:HEAD docs/manual/mod/mod_rewrite.xml
-    svn diff -r 1900000:HEAD docs/manual/mod/mod_rewrite.xml
+**Tip:** Note the current commit each time you finish updating a
+translation (`git log -1 --format=%h -- docs/manual/mod/mod_rewrite.xml`).
+Add it as a comment at the top of your translated file:
 
-**Tip:** Note the current revision number each time you finish updating
-a translation. Add it as a comment at the top of your translated file:
-
-    <!-- English Revision: 1912345 -->
+    <!-- English Revision: abc1234 -->
 
 This makes it easy to check what's changed next time:
 
-    svn diff -r 1912345:HEAD docs/manual/mod/mod_rewrite.xml
+    git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 
 ### Update Your Translation
 
@@ -154,12 +153,9 @@ Open the generated HTML in a browser to review the final result.
 
 ### Submit Your Updates
 
-Send your updated files as a patch:
-
-    svn diff > translation-update.patch
-
-Email the patch to `docs@httpd.apache.org`, or attach it to a
-[Bugzilla ticket](https://bz.apache.org/bugzilla/).
+Commit your updated files on a branch and open a pull request against
+[apache/httpd](https://github.com/apache/httpd), as described in the
+[Git workflow](git.html).
 
 ### Staying in Sync
 
@@ -167,7 +163,7 @@ A few habits that make maintenance easier:
 
 - **Update regularly** — small, frequent updates are much easier than
   catching up after months of changes.
-- **Watch the commits list** — subscribe to the svn commits to see
+- **Watch the commits list** — subscribe to the commits list to see
   documentation changes as they happen.
 - **Coordinate with other translators** — if there are multiple people
   working on your language, divide the work and communicate via the

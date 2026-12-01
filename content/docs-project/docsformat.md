@@ -45,15 +45,14 @@ ensures consistent HTML output across all contributors.
 ### Prerequisites
 
 - Java 8 or later (JRE or JDK)
-- An SVN checkout of the docs (see [SVN workflow](svn.html))
+- A Git checkout of the docs, with the build tools checked out into
+  `docs/manual/build` (see [Git workflow](git.html))
 
 ### Build Steps
 
 From your checkout:
 
-    cd docs/manual
-    svn co https://svn.apache.org/repos/asf/httpd/docs-build/trunk build
-    cd build
+    cd docs/manual/build
     ./build.sh all
 
 The `all` target builds documentation for all available languages. To
@@ -80,13 +79,13 @@ already have it, download `vnu.jar` into the `build/` directory:
 
 See [https://github.com/validator/validator](https://github.com/validator/validator) for details.
 
-Before submitting a patch, validate your XML and the generated HTML:
+Before opening a pull request, validate your XML and the generated HTML:
 
     ./build.sh validate-xml
     ./build.sh validate-xhtml
 
 These checks will catch malformed XML, broken cross-references, and
-invalid HTML output. Please run them before sending patches — it saves
+invalid HTML output. Please run them before opening a pull request — it saves
 everyone time.
 
 ## Special Files
@@ -94,11 +93,11 @@ everyone time.
 When adding a new module, the build process generates entries in
 `mod/allmodules.xml` and creates accompanying metafiles. This step
 requires a working Perl installation. If you don't have Perl available,
-just note this in your patch submission and someone on the team will
+just note this in your pull request and someone on the team will
 handle it.
 
 ## See Also
 
 - [Style Guide](style-guide.html) — markup conventions and prose style
-- [SVN Workflow](svn.html) — checking out and submitting patches
+- [Git Workflow](git.html) — checking out and submitting pull requests
 - [Tools for Contributors](tools.html) — editors and validation tools

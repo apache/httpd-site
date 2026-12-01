@@ -18,7 +18,7 @@ already qualified to contribute.
   improvements, fix errors, or write new content.
 - **[Translate the documentation](translations.html)** — help make the docs
   accessible to non-English speakers.
-- **[SVN workflow](svn.html)** — check out the source and submit patches.
+- **[Git workflow](git.html)** — check out the source and submit pull requests.
 - **[Documentation format](docsformat.html)** — learn the XML format used
   for the docs.
 - **[Style guide](style-guide.html)** — markup and prose conventions.

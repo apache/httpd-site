@@ -14,19 +14,17 @@ httpd. For configuration help, see the
 
 ## Before You Start
 
-- **No ICLA or ASF account is needed** to submit documentation patches.
+- **No ICLA or ASF account is needed** to submit documentation changes.
   Anyone can contribute.
-- **The GitHub mirror** (github.com/apache/httpd) is read-only — do NOT
-  open pull requests there. They won't be reviewed. Patches go through
-  SVN and the mailing list.
-- **Patches sent to the mailing list** are typically reviewed within a
-  few days.
+- **Changes are submitted as pull requests** to
+  [github.com/apache/httpd](https://github.com/apache/httpd).
+- **Pull requests** are typically reviewed within a few days.
 
 ## Ways to Contribute
 
 There's something for every skill level:
 
-### Quick Wins (no SVN needed)
+### Quick Wins (no checkout needed)
 
 - **Report a problem** — [Open a Bugzilla
   ticket](https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&component=Documentation)
@@ -39,25 +37,25 @@ There's something for every skill level:
 
 ### Fast Path for Small Fixes
 
-You don't need SVN to report a problem or suggest a fix. For typos or
+You don't need a checkout to report a problem or suggest a fix. For typos or
 small corrections, just describe the fix in an email to
 `docs@httpd.apache.org`, or open a Bugzilla ticket with the corrected
 text. A committer will apply it for you.
 
-For anything more than a sentence or two, the SVN patch workflow
+For anything more than a sentence or two, a pull request
 (described below) is preferred — it gives reviewers the full context of
 your change.
 
-### Fix and Improve (SVN patch workflow)
+### Fix and Improve (pull requests)
 
 - Fix typos, broken examples, or unclear explanations.
 - Add missing configuration examples.
 - Update outdated information.
 - Improve the documentation for a module you know well.
 
-For these, you'll check out the docs from SVN, make your changes, and
-send us a patch. See our [SVN workflow guide](svn.html) for step-by-step
-instructions — it's straightforward even if you haven't used SVN before.
+For these, you'll check out the docs with Git, make your changes, and
+open a pull request. See our [Git workflow guide](git.html) for step-by-step
+instructions — it's straightforward even if you haven't used Git before.
 
 ### Larger Contributions
 
@@ -74,7 +72,7 @@ before investing a lot of time.
 
 1. **Subscribe to the mailing list** — Send email to
    [docs-subscribe@httpd.apache.org](mailto:docs-subscribe@httpd.apache.org).
-2. **Check out the source** — Follow our [SVN instructions](svn.html).
+2. **Check out the source** — Follow our [Git instructions](git.html).
 3. **Learn the format** — Read about the
    [documentation XML format](docsformat.html) and the
    [style guide](style-guide.html).
@@ -85,11 +83,15 @@ before investing a lot of time.
 
 The standard workflow is:
 
-1. Make your changes in your SVN checkout.
-2. Run `svn diff > my-changes.patch` to create a patch file.
-3. Send the patch to `docs@httpd.apache.org`, or attach it to a
-   [Bugzilla ticket](https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&component=Documentation).
-4. Include a brief description of what you changed and why.
+1. Make your changes on a branch in your Git checkout.
+2. Push the branch to your fork of
+   [apache/httpd](https://github.com/apache/httpd).
+3. Open a pull request against apache/httpd, including a brief
+   description of what you changed and why. Set the **base** branch to
+   `trunk`, or to `2.4.x` if your change is only for 2.4 (see
+   [Sending a Pull Request to the 2.4.x Branch](git.html)).
+4. Reference the [Bugzilla ticket](https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&component=Documentation),
+   if there is one.
 
 Don't worry about getting everything perfect on the first try. We review
 all contributions and are happy to help you iterate.

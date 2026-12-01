@@ -4,8 +4,8 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 # Tools for Contributors
 
 You don't need much to contribute to the Apache HTTP Server
-documentation — a text editor and SVN will get you started. But the
-right tools can make the workflow smoother, especially if XML or SVN
+documentation — a text editor and Git will get you started. But the
+right tools can make the workflow smoother, especially if XML or Git
 are new to you.
 
 Everything here is optional. Use whatever works for you.
@@ -27,24 +27,21 @@ validation feedback help catch mistakes early.
 - **Any editor** — the XML format is readable plain text. If you're
   comfortable in your editor, it will work fine.
 
-## SVN Clients
+## Version Control Clients
 
-The command-line `svn` client is what most contributors use, and it's
-what our workflow documentation assumes. It's available on all platforms:
+The documentation source is in Git. The build tools are still checked
+out from Subversion, so you'll need both clients:
 
-- **Command-line svn** (recommended) — ships with most Linux
-  distributions. On macOS, install via Homebrew (`brew install svn`). On
-  Windows, available via
-  [SlikSVN](https://sliksvn.com/) or
-  [TortoiseSVN](https://tortoisesvn.net/) (which includes command-line
-  tools).
-- **TortoiseSVN** (Windows) — integrates with Windows Explorer. Good if
-  you prefer a GUI, but command-line is still recommended for generating
-  patches.
-- **svnX** (macOS) — a macOS GUI for SVN. Useful for browsing history
-  and viewing diffs visually.
+- **Command-line git** (recommended) — what our workflow documentation
+  assumes. Ships with most Linux distributions; on macOS, install via
+  Homebrew (`brew install git`) or the Xcode command-line tools; on
+  Windows, use [Git for Windows](https://gitforwindows.org/).
+- **Command-line svn** — needed once per tree, to check out the build
+  tools. On macOS, install via Homebrew (`brew install svn`). On
+  Windows, available via [SlikSVN](https://sliksvn.com/) or
+  [TortoiseSVN](https://tortoisesvn.net/).
 
-See the [SVN workflow page](svn.html) for checkout and patch
+See the [Git workflow page](git.html) for checkout and pull request
 instructions.
 
 ## XML Validation
@@ -89,7 +86,7 @@ build for everyone.
 
 For comparing revisions and reviewing changes:
 
-- **svn diff** — built into SVN, always available. Produces unified
+- **git diff** — built into Git, always available. Produces unified
   diffs on the command line.
 - **Meld** — visual three-way diff/merge tool. Free, cross-platform.
   Excellent for comparing your translation against updated English
@@ -141,9 +138,9 @@ content or checking cross-references.
 | Task | Recommended Tool |
 |------|------------------|
 | Editing XML | VS Code + XML extension, Emacs nxml-mode, or Vim |
-| Version control | Command-line svn |
+| Version control | Command-line git (plus svn for the build tools) |
 | Validating XML | `./build.sh validate-xml` or xmllint |
 | Previewing output | Full Ant build (browser XSLT preview ends with Chrome 158) |
-| Comparing changes | svn diff, Meld, or vimdiff |
+| Comparing changes | git diff, Meld, or vimdiff |
 | Testing regex | regex101.com (PCRE2 mode) |
 | Querying docs | Apache httpd docs MCP server |
