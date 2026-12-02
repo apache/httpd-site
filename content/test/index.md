@@ -10,7 +10,7 @@ Currently, the following components are available:
 
 -  [Flood](flood/) - a profile-driven HTTP load tester
 
--  [Perl Framework](https://svn.apache.org/viewvc/httpd/test/framework/trunk/) -
+-  [Perl Framework](https://github.com/apache/httpd-tests) -
 a perl-centric HTTP test kit
 
 -  [Apache-Test](http://perl.apache.org/Apache-Test/) - the testing engine
