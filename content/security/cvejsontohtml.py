@@ -20,11 +20,14 @@ parser.add_option("-n","--nopreamble",help="skip the page header/preamble output
 # To debug without getting flooded, put 1 working and 1 broken JSON file in tmp/ and pass --debug -i tmp
 
 (options,args) = parser.parse_args()
-GITHUB_COMMIT_URL = "https://github.com/"+options.githubrepo.strip("/")+"/commit/"
+GITHUB_URL = "https://github.com/"+options.githubrepo.strip("/")
+GITHUB_COMMIT_URL = GITHUB_URL+"/commit/"
+GITHUB_PULL_URL = GITHUB_URL+"/pull/"
 
 re_reported_paren = re.compile(r'\(([^()]*)\)\s*$')
-# "fixed in 2.4.x by <git hash>" timeline entries; the hash is linked to the GitHub commit.
-re_fixedby_hash = re.compile(r'^(fixed in 2\.4\.x by )([0-9a-f]{7,40})$')
+# "fixed in 2.4.x by <git hash>[ (GitHub PR #<number>)]" timeline entries; the hash is
+# linked to the GitHub commit and the PR, if any, to the pull request.
+re_fixedby_hash = re.compile(r'^(fixed in 2\.4\.x by )([0-9a-f]{7,40})(?: \(GitHub PR #(\d+)\))?$')
 re_fixedin = re.compile('(released in )?(?P<released>\\d\\.\\d\\.\\d+(-\\S+)?)( released)?');
 
 def natural_sort_key(s, _nsre=re.compile('([0-9]+)')):
@@ -71,7 +74,10 @@ def timeline_label(timed):
     m = re_fixedby_hash.match(timed.strip())
     if m:
         # Display the abbreviated 7-character hash, as GitHub does.
-        return m.group(1)+"<a href=\""+GITHUB_COMMIT_URL+m.group(2)+"\"><code>"+m.group(2)[:7]+"</code></a>"
+        label = m.group(1)+"<a href=\""+GITHUB_COMMIT_URL+m.group(2)+"\"><code>"+m.group(2)[:7]+"</code></a>"
+        if m.group(3):
+            label += " (<a href=\""+GITHUB_PULL_URL+m.group(3)+"\">PR #"+m.group(3)+"</a>)"
+        return label
     return timed
 
 def month_year(date):
