@@ -4,179 +4,136 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 # Translating the Documentation
 
 Thank you for considering a translation contribution! Translations make
-the Apache HTTP Server documentation accessible to millions of
-non-English-speaking administrators worldwide.
+the Apache HTTP Server documentation accessible to non-English-speaking
+administrators worldwide.
 
-Before you begin, please:
+## Contents
+
+- [Before You Begin](#before)
+- [Translating a File](#translating)
+- [Review Standards](#review)
+- [Maintaining Translations](#maintaining)
+- [Questions?](#questions)
+
+## Before You Begin {#before}
 
 1. Read the general [documentation project information](./).
-2. Subscribe to the
-   [docs mailing list](mailto:docs-subscribe@httpd.apache.org).
-3. Introduce yourself — let us know which language you'll be working in.
-   There may already be a team for your language who can help coordinate.
+2. Subscribe to the [docs mailing list](index.html#ml).
+3. Introduce yourself and say which language you'll work in. There may
+   already be a team for your language who can help coordinate.
+4. Set up your checkout and build tools as described in the
+   [Git workflow](git.html). Start your translations in **trunk**;
+   changes can be backported to 2.4.x afterward.
 
-## Getting Started
+## Translating a File {#translating}
 
-### 1. Set Up Your Checkout
-
-Check out the documentation source and build tools as described in the
-[Git workflow](git.html) page.
-
-Start your translations in **trunk**. Changes can be backported to the
-2.4.x branch afterward.
-
-### 2. Choose a File to Translate
+### 1. Choose a File
 
 Check the [translation status](avail_translations.html) to see what's
-already been translated and what's needed.
+translated and what's needed. Pick an untranslated file. In this
+example, we translate `configuring.xml` into Spanish.
 
-Pick an untranslated file — for example, suppose you want to translate
-`configuring.xml` into Spanish.
-
-### 3. Create Your Translation File
+### 2. Create Your Translation File
 
 Copy the English source file, adding your two-letter language code as
 a file extension:
 
     cp configuring.xml configuring.xml.es
 
-### 4. Translate
+### 3. Translate
 
 Open the new file in your editor and:
 
-- **Set encoding to UTF-8.** Ensure the first line reads:
+- **Set encoding to UTF-8.** The first line should read:
   `<?xml version="1.0" encoding="UTF-8" ?>`
 
 - **Mark the English revision.** Replace `$LastChangedRevision:` with
-  `English Revision:` followed by the current revision number. This
-  helps future maintainers know when your translation was last synced.
+  `English Revision:` followed by the revision number of the English
+  file. The build uses this to tell when your translation is out of
+  date.
 
 - **Add translator credits** at the top of the file:
 
-      <!-- Spanish translation: Your Name -->
-      <!-- Reviewed by: Reviewer Name -->
+      <!-- Spanish translation: Your Name <email> -->
+      <!-- Reviewed by: Reviewer Name <email> -->
 
-- **Translate the text content.** Translate text within: `<p>`,
-  `<title>`, `<description>`, `<name>`, `<compatibility>`, `<note>`,
-  `<li>`, `<dd>`, and similar elements.
+- **Translate the text content** within `<p>`, `<title>`,
+  `<description>`, `<name>`, `<compatibility>`, `<note>`, `<li>`,
+  `<dd>`, and similar elements.
 
 - **Leave code unchanged.** Directives, configuration examples, and
   other literal code stay in English.
 
-- **Keep lines within 80 characters** where practical, so reviewers can
-  read the files easily. (Exceptions for complex XML tags and languages
-  without word spacing, like Chinese and Japanese.)
+- **Keep lines within 80 characters** where possible, so reviewers can
+  read the files easily. Exceptions: complex XML tags, and languages
+  without word spacing, such as Chinese and Japanese.
 
-### 5. Submit Your Translation
+### 4. Validate and Submit
 
-Open a pull request against
-[apache/httpd](https://github.com/apache/httpd) with your new file (see
-the [Git workflow](git.html)). A committer will review it and merge it. Over time, you
-may gain commit access yourself.
+[Build and validate](docsformat.html#validation) your file, then submit
+it as described in the [Git workflow](git.html). Non-committers open a
+pull request; a committer reviews and merges it. Over time, you may gain
+commit access yourself.
 
-## Review Standards
+## Review Standards {#review}
 
-Because the development team can't easily verify non-English content, we
-require that all translations be reviewed by another fluent speaker of
-the language before acceptance. Each commit message should name both the
-translator and the reviewer.
-
-We encourage you to place credits in a comment at the top of the file:
-
-    <!-- =============================================
-         Translated by: Your Name <email>
-         Reviewed by: Reviewer Name <email>
-         ============================================= -->
-
-The build system tracks the SVN revision of the equivalent English
-version, so future translators know where to start updating.
+The development team can't easily verify non-English content, so we
+require another fluent speaker of the language to review every
+translation before acceptance. Name both the translator and the reviewer
+in each commit message, and in the credit comment at the top of the file.
 
 ## Maintaining Translations {#maintaining}
 
 Once your initial translation is committed, the ongoing work is keeping
-it up to date as the English source evolves. Here's a practical workflow
-for tracking changes and updating your translated files.
+it up to date as the English source changes. The workflow:
 
-### The Basic Idea
-
-The English documentation changes over time — bugs get fixed, features
-get documented, examples get improved. As a translator, you need to:
-
-1. Detect which English files have changed since you last translated
-2. See what specifically changed
-3. Apply the equivalent changes to your translated files
-4. Verify your work builds correctly
-
-### Set Up Your Working Environment
-
-Check out both active branches, `httpd-trunk` and `httpd-2.4`, as
-described in the [Git workflow](git.html) page.
+1. Detect which English files changed since you last translated.
+2. See what changed.
+3. Apply the equivalent changes to your translated file.
+4. [Build and validate](docsformat.html#validation).
+5. Submit the update as described in the [Git workflow](git.html).
 
 ### Track Changes with Git
 
-The simplest way to see what's changed since a known commit is
-`git diff` between commits. If you noted that you last synchronized
-your translation at commit `abc1234`, you can see all changes since then:
+Use `git log` and `git diff` between the commit where you last synced
+and the current state. If you last synchronized at commit `abc1234`:
 
     git log abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
     git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 
-**Tip:** Note the current commit each time you finish updating a
-translation (`git log -1 --format=%h -- docs/manual/mod/mod_rewrite.xml`).
-Add it as a comment at the top of your translated file:
+To find the current commit for a file when you finish an update:
 
-    <!-- English Revision: abc1234 -->
+    git log -1 --format=%h -- docs/manual/mod/mod_rewrite.xml
 
-This makes it easy to check what's changed next time:
-
-    git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
+Put that hash in your commit message so you can find it next time. The
+`English Revision:` line in the file header stays as the build's marker.
 
 ### Update Your Translation
 
-With the diff output showing what changed in the English source, apply
-the equivalent changes to your translated file. Focus on:
+With the diff showing what changed in the English source, apply the
+equivalent changes to your translated file. Look for:
 
 - New paragraphs or sections that need translating
 - Changed examples or directive descriptions
 - Removed content that should also be removed from your translation
 - Corrected technical information
 
-### Verify Your Work
-
-Build the docs to confirm your XML is valid and the output looks right:
-
-    cd docs/manual/build
-    ./build.sh validate-xml
-    ./build.sh <your-language-code>
-
-Open the generated HTML in a browser to review the final result.
-
-### Submit Your Updates
-
-Commit your updated files on a branch and open a pull request against
-[apache/httpd](https://github.com/apache/httpd), as described in the
-[Git workflow](git.html).
-
 ### Staying in Sync
 
-A few habits that make maintenance easier:
-
-- **Update regularly** — small, frequent updates are much easier than
+- **Update regularly.** Small, frequent updates are easier than
   catching up after months of changes.
-- **Watch the commits list** — subscribe to the commits list to see
-  documentation changes as they happen.
-- **Coordinate with other translators** — if there are multiple people
-  working on your language, divide the work and communicate via the
-  mailing list.
+- **Watch the commits list** to see documentation changes as they
+  happen.
+- **Coordinate with other translators** for your language. Divide the
+  work and communicate on the mailing list.
 
-## Questions?
+## Questions? {#questions}
 
-If you get stuck or have questions about translating or maintaining
-translations, reach out to `docs@httpd.apache.org`. We're happy to help.
+If you get stuck, write to
+[docs@httpd.apache.org](mailto:docs@httpd.apache.org). We're happy to
+help.
 
 ## Related Information
 
-- [Documentation Format](docsformat.html) — the XML format and how to
-  build HTML from it
-- [Translation Status](avail_translations.html) — what's been
-  translated and what's needed
+- [Documentation Format and Build](docsformat.html)
+- [Translation Status](avail_translations.html)

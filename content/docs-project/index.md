@@ -18,7 +18,7 @@ already qualified to contribute.
   improvements, fix errors, or write new content.
 - **[Translate the documentation](translations.html)** — help make the docs
   accessible to non-English speakers.
-- **[Git workflow](git.html)** — check out the source and submit pull requests.
+- **[Git workflow](git.html)** — check out the source and submit your changes.
 - **[Documentation format](docsformat.html)** — learn the XML format used
   for the docs.
 - **[Style guide](style-guide.html)** — markup and prose conventions.
@@ -37,8 +37,8 @@ and follow the instructions in the reply.
 You can browse current and past messages at
 [lists.apache.org](https://lists.apache.org/list.html?docs@httpd.apache.org).
 
-If you're not subscribed, your messages may still be moderated through
-if they're on-topic.
+If you're not subscribed, your messages are held for moderation. On-topic
+messages are approved.
 
 ## IRC {#irc}
 
