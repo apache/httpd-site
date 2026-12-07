@@ -9,3 +9,4 @@ content/security/vulnerabilities-httpd.json
 pelican.auto.py
 site-generated
 .idea
+.DS_Store
