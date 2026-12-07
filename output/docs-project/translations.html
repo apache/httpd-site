@@ -89,154 +89,127 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
         <div id="apcontents">
     <h1 id="translating-the-documentation">Translating the Documentation<a class="headerlink" href="#translating-the-documentation" title="Permalink">&para;</a></h1>
 <p>Thank you for considering a translation contribution! Translations make
-the Apache HTTP Server documentation accessible to millions of
-non-English-speaking administrators worldwide.</p>
-<p>Before you begin, please:</p>
+the Apache HTTP Server documentation accessible to non-English-speaking
+administrators worldwide.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permalink">&para;</a></h2>
+<ul>
+<li><a href="#before">Before You Begin</a></li>
+<li><a href="#translating">Translating a File</a></li>
+<li><a href="#review">Review Standards</a></li>
+<li><a href="#maintaining">Maintaining Translations</a></li>
+<li><a href="#questions">Questions?</a></li>
+</ul>
+<h2 id="before">Before You Begin<a class="headerlink" href="#before" title="Permalink">&para;</a></h2>
 <ol>
 <li>Read the general <a href="./">documentation project information</a>.</li>
-<li>Subscribe to the
-<a href="mailto:docs-subscribe@httpd.apache.org">docs mailing list</a>.</li>
-<li>Introduce yourself &mdash; let us know which language you'll be working in.
-There may already be a team for your language who can help coordinate.</li>
+<li>Subscribe to the <a href="index.html#ml">docs mailing list</a>.</li>
+<li>Introduce yourself and say which language you'll work in. There may
+already be a team for your language who can help coordinate.</li>
+<li>Set up your checkout and build tools as described in the
+<a href="git.html">Git workflow</a>. Start your translations in <strong>trunk</strong>;
+changes can be backported to 2.4.x afterward.</li>
 </ol>
-<h2 id="getting-started">Getting Started<a class="headerlink" href="#getting-started" title="Permalink">&para;</a></h2>
-<h3 id="1-set-up-your-checkout">1. Set Up Your Checkout<a class="headerlink" href="#1-set-up-your-checkout" title="Permalink">&para;</a></h3>
-<p>Check out the documentation source and build tools as described in the
-<a href="git.html">Git workflow</a> page.</p>
-<p>Start your translations in <strong>trunk</strong>. Changes can be backported to the
-2.4.x branch afterward.</p>
-<h3 id="2-choose-a-file-to-translate">2. Choose a File to Translate<a class="headerlink" href="#2-choose-a-file-to-translate" title="Permalink">&para;</a></h3>
+<h2 id="translating">Translating a File<a class="headerlink" href="#translating" title="Permalink">&para;</a></h2>
+<h3 id="1-choose-a-file">1. Choose a File<a class="headerlink" href="#1-choose-a-file" title="Permalink">&para;</a></h3>
 <p>Check the <a href="avail_translations.html">translation status</a> to see what's
-already been translated and what's needed.</p>
-<p>Pick an untranslated file &mdash; for example, suppose you want to translate
-<code>configuring.xml</code> into Spanish.</p>
-<h3 id="3-create-your-translation-file">3. Create Your Translation File<a class="headerlink" href="#3-create-your-translation-file" title="Permalink">&para;</a></h3>
+translated and what's needed. Pick an untranslated file. In this
+example, we translate <code>configuring.xml</code> into Spanish.</p>
+<h3 id="2-create-your-translation-file">2. Create Your Translation File<a class="headerlink" href="#2-create-your-translation-file" title="Permalink">&para;</a></h3>
 <p>Copy the English source file, adding your two-letter language code as
 a file extension:</p>
 <pre><code>cp configuring.xml configuring.xml.es
 </code></pre>
-<h3 id="4-translate">4. Translate<a class="headerlink" href="#4-translate" title="Permalink">&para;</a></h3>
+<h3 id="3-translate">3. Translate<a class="headerlink" href="#3-translate" title="Permalink">&para;</a></h3>
 <p>Open the new file in your editor and:</p>
 <ul>
 <li>
-<p><strong>Set encoding to UTF-8.</strong> Ensure the first line reads:
+<p><strong>Set encoding to UTF-8.</strong> The first line should read:
 <code>&lt;?xml version="1.0" encoding="UTF-8" ?&gt;</code></p>
 </li>
 <li>
 <p><strong>Mark the English revision.</strong> Replace <code>$LastChangedRevision:</code> with
-<code>English Revision:</code> followed by the current revision number. This
-helps future maintainers know when your translation was last synced.</p>
+<code>English Revision:</code> followed by the revision number of the English
+file. The build uses this to tell when your translation is out of
+date.</p>
 </li>
 <li>
 <p><strong>Add translator credits</strong> at the top of the file:</p>
-<pre><code>&lt;!-- Spanish translation: Your Name --&gt;
-&lt;!-- Reviewed by: Reviewer Name --&gt;
+<pre><code>&lt;!-- Spanish translation: Your Name &lt;email&gt; --&gt;
+&lt;!-- Reviewed by: Reviewer Name &lt;email&gt; --&gt;
 </code></pre>
 </li>
 <li>
-<p><strong>Translate the text content.</strong> Translate text within: <code>&lt;p&gt;</code>,
-<code>&lt;title&gt;</code>, <code>&lt;description&gt;</code>, <code>&lt;name&gt;</code>, <code>&lt;compatibility&gt;</code>, <code>&lt;note&gt;</code>,
-<code>&lt;li&gt;</code>, <code>&lt;dd&gt;</code>, and similar elements.</p>
+<p><strong>Translate the text content</strong> within <code>&lt;p&gt;</code>, <code>&lt;title&gt;</code>,
+<code>&lt;description&gt;</code>, <code>&lt;name&gt;</code>, <code>&lt;compatibility&gt;</code>, <code>&lt;note&gt;</code>, <code>&lt;li&gt;</code>,
+<code>&lt;dd&gt;</code>, and similar elements.</p>
 </li>
 <li>
 <p><strong>Leave code unchanged.</strong> Directives, configuration examples, and
 other literal code stay in English.</p>
 </li>
 <li>
-<p><strong>Keep lines within 80 characters</strong> where practical, so reviewers can
-read the files easily. (Exceptions for complex XML tags and languages
-without word spacing, like Chinese and Japanese.)</p>
+<p><strong>Keep lines within 80 characters</strong> where possible, so reviewers can
+read the files easily. Exceptions: complex XML tags, and languages
+without word spacing, such as Chinese and Japanese.</p>
 </li>
 </ul>
-<h3 id="5-submit-your-translation">5. Submit Your Translation<a class="headerlink" href="#5-submit-your-translation" title="Permalink">&para;</a></h3>
-<p>Open a pull request against
-<a href="https://github.com/apache/httpd">apache/httpd</a> with your new file (see
-the <a href="git.html">Git workflow</a>). A committer will review it and merge it. Over time, you
-may gain commit access yourself.</p>
-<h2 id="review-standards">Review Standards<a class="headerlink" href="#review-standards" title="Permalink">&para;</a></h2>
-<p>Because the development team can't easily verify non-English content, we
-require that all translations be reviewed by another fluent speaker of
-the language before acceptance. Each commit message should name both the
-translator and the reviewer.</p>
-<p>We encourage you to place credits in a comment at the top of the file:</p>
-<pre><code>&lt;!-- =============================================
-     Translated by: Your Name &lt;email&gt;
-     Reviewed by: Reviewer Name &lt;email&gt;
-     ============================================= --&gt;
-</code></pre>
-<p>The build system tracks the SVN revision of the equivalent English
-version, so future translators know where to start updating.</p>
+<h3 id="4-validate-and-submit">4. Validate and Submit<a class="headerlink" href="#4-validate-and-submit" title="Permalink">&para;</a></h3>
+<p><a href="docsformat.html#validation">Build and validate</a> your file, then submit
+it as described in the <a href="git.html">Git workflow</a>. Non-committers open a
+pull request; a committer reviews and merges it. Over time, you may gain
+commit access yourself.</p>
+<h2 id="review">Review Standards<a class="headerlink" href="#review" title="Permalink">&para;</a></h2>
+<p>The development team can't easily verify non-English content, so we
+require another fluent speaker of the language to review every
+translation before acceptance. Name both the translator and the reviewer
+in each commit message, and in the credit comment at the top of the file.</p>
 <h2 id="maintaining">Maintaining Translations<a class="headerlink" href="#maintaining" title="Permalink">&para;</a></h2>
 <p>Once your initial translation is committed, the ongoing work is keeping
-it up to date as the English source evolves. Here's a practical workflow
-for tracking changes and updating your translated files.</p>
-<h3 id="the-basic-idea">The Basic Idea<a class="headerlink" href="#the-basic-idea" title="Permalink">&para;</a></h3>
-<p>The English documentation changes over time &mdash; bugs get fixed, features
-get documented, examples get improved. As a translator, you need to:</p>
+it up to date as the English source changes. The workflow:</p>
 <ol>
-<li>Detect which English files have changed since you last translated</li>
-<li>See what specifically changed</li>
-<li>Apply the equivalent changes to your translated files</li>
-<li>Verify your work builds correctly</li>
+<li>Detect which English files changed since you last translated.</li>
+<li>See what changed.</li>
+<li>Apply the equivalent changes to your translated file.</li>
+<li><a href="docsformat.html#validation">Build and validate</a>.</li>
+<li>Submit the update as described in the <a href="git.html">Git workflow</a>.</li>
 </ol>
-<h3 id="set-up-your-working-environment">Set Up Your Working Environment<a class="headerlink" href="#set-up-your-working-environment" title="Permalink">&para;</a></h3>
-<p>Check out both active branches, <code>httpd-trunk</code> and <code>httpd-2.4</code>, as
-described in the <a href="git.html">Git workflow</a> page.</p>
 <h3 id="track-changes-with-git">Track Changes with Git<a class="headerlink" href="#track-changes-with-git" title="Permalink">&para;</a></h3>
-<p>The simplest way to see what's changed since a known commit is
-<code>git diff</code> between commits. If you noted that you last synchronized
-your translation at commit <code>abc1234</code>, you can see all changes since then:</p>
+<p>Use <code>git log</code> and <code>git diff</code> between the commit where you last synced
+and the current state. If you last synchronized at commit <code>abc1234</code>:</p>
 <pre><code>git log abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
 </code></pre>
-<p><strong>Tip:</strong> Note the current commit each time you finish updating a
-translation (<code>git log -1 --format=%h -- docs/manual/mod/mod_rewrite.xml</code>).
-Add it as a comment at the top of your translated file:</p>
-<pre><code>&lt;!-- English Revision: abc1234 --&gt;
+<p>To find the current commit for a file when you finish an update:</p>
+<pre><code>git log -1 --format=%h -- docs/manual/mod/mod_rewrite.xml
 </code></pre>
-<p>This makes it easy to check what's changed next time:</p>
-<pre><code>git diff abc1234..HEAD -- docs/manual/mod/mod_rewrite.xml
-</code></pre>
+<p>Put that hash in your commit message so you can find it next time. The
+<code>English Revision:</code> line in the file header stays as the build's marker.</p>
 <h3 id="update-your-translation">Update Your Translation<a class="headerlink" href="#update-your-translation" title="Permalink">&para;</a></h3>
-<p>With the diff output showing what changed in the English source, apply
-the equivalent changes to your translated file. Focus on:</p>
+<p>With the diff showing what changed in the English source, apply the
+equivalent changes to your translated file. Look for:</p>
 <ul>
 <li>New paragraphs or sections that need translating</li>
 <li>Changed examples or directive descriptions</li>
 <li>Removed content that should also be removed from your translation</li>
 <li>Corrected technical information</li>
 </ul>
-<h3 id="verify-your-work">Verify Your Work<a class="headerlink" href="#verify-your-work" title="Permalink">&para;</a></h3>
-<p>Build the docs to confirm your XML is valid and the output looks right:</p>
-<pre><code>cd docs/manual/build
-./build.sh validate-xml
-./build.sh &lt;your-language-code&gt;
-</code></pre>
-<p>Open the generated HTML in a browser to review the final result.</p>
-<h3 id="submit-your-updates">Submit Your Updates<a class="headerlink" href="#submit-your-updates" title="Permalink">&para;</a></h3>
-<p>Commit your updated files on a branch and open a pull request against
-<a href="https://github.com/apache/httpd">apache/httpd</a>, as described in the
-<a href="git.html">Git workflow</a>.</p>
 <h3 id="staying-in-sync">Staying in Sync<a class="headerlink" href="#staying-in-sync" title="Permalink">&para;</a></h3>
-<p>A few habits that make maintenance easier:</p>
 <ul>
-<li><strong>Update regularly</strong> &mdash; small, frequent updates are much easier than
+<li><strong>Update regularly.</strong> Small, frequent updates are easier than
 catching up after months of changes.</li>
-<li><strong>Watch the commits list</strong> &mdash; subscribe to the commits list to see
-documentation changes as they happen.</li>
-<li><strong>Coordinate with other translators</strong> &mdash; if there are multiple people
-working on your language, divide the work and communicate via the
-mailing list.</li>
+<li><strong>Watch the commits list</strong> to see documentation changes as they
+happen.</li>
+<li><strong>Coordinate with other translators</strong> for your language. Divide the
+work and communicate on the mailing list.</li>
 </ul>
 <h2 id="questions">Questions?<a class="headerlink" href="#questions" title="Permalink">&para;</a></h2>
-<p>If you get stuck or have questions about translating or maintaining
-translations, reach out to <code>docs@httpd.apache.org</code>. We're happy to help.</p>
+<p>If you get stuck, write to
+<a href="mailto:docs@httpd.apache.org">docs@httpd.apache.org</a>. We're happy to
+help.</p>
 <h2 id="related-information">Related Information<a class="headerlink" href="#related-information" title="Permalink">&para;</a></h2>
 <ul>
-<li><a href="docsformat.html">Documentation Format</a> &mdash; the XML format and how to
-build HTML from it</li>
-<li><a href="avail_translations.html">Translation Status</a> &mdash; what's been
-translated and what's needed</li>
+<li><a href="docsformat.html">Documentation Format and Build</a></li>
+<li><a href="avail_translations.html">Translation Status</a></li>
 </ul>
 
             <!-- FOOTER -->

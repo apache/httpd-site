@@ -89,51 +89,38 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
         <div id="apcontents">
     <h1 id="contributing-to-the-apache-http-server-documentation">Contributing to the Apache HTTP Server Documentation<a class="headerlink" href="#contributing-to-the-apache-http-server-documentation" title="Permalink">&para;</a></h1>
 <p>We'd love your help improving the Apache HTTP Server documentation. You
-don't need to be a programmer &mdash; if you can spot a confusing sentence, fix
+don't need to be a programmer. If you can spot a confusing sentence, fix
 a typo, or explain something more clearly, you're already making a
-difference. Your work will be read by millions of httpd users worldwide.</p>
+difference. Your work will be read by httpd users worldwide.</p>
 <p>This page is about <em>contributing to the docs</em>, not about configuring
 httpd. For configuration help, see the
 <a href="../userslist.html">Users mailing list</a>.</p>
-<h2 id="before-you-start">Before You Start<a class="headerlink" href="#before-you-start" title="Permalink">&para;</a></h2>
-<ul>
-<li><strong>No ICLA or ASF account is needed</strong> to submit documentation changes.
-Anyone can contribute.</li>
-<li><strong>Changes are submitted as pull requests</strong> to
-<a href="https://github.com/apache/httpd">github.com/apache/httpd</a>.</li>
-<li><strong>Pull requests</strong> are typically reviewed within a few days.</li>
-</ul>
+<p>No ICLA or ASF account is needed to submit documentation changes.
+Anyone can contribute.</p>
 <h2 id="ways-to-contribute">Ways to Contribute<a class="headerlink" href="#ways-to-contribute" title="Permalink">&para;</a></h2>
-<p>There's something for every skill level:</p>
-<h3 id="quick-wins-no-checkout-needed">Quick Wins (no checkout needed)<a class="headerlink" href="#quick-wins-no-checkout-needed" title="Permalink">&para;</a></h3>
+<p>There's something for every skill level.</p>
+<h3 id="report-a-problem-or-suggest-a-fix-no-checkout-needed">Report a Problem or Suggest a Fix (no checkout needed)<a class="headerlink" href="#report-a-problem-or-suggest-a-fix-no-checkout-needed" title="Permalink">&para;</a></h3>
 <ul>
-<li><strong>Report a problem</strong> &mdash; <a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Open a Bugzilla
-ticket</a>
-describing what's wrong or confusing.</li>
-<li><strong>Suggest an improvement</strong> &mdash; Send a note to the
-<a href="mailto:docs-subscribe@httpd.apache.org">docs mailing list</a> with your
-idea.</li>
-<li><strong>Join the conversation</strong> &mdash; Subscribe to <code>docs@httpd.apache.org</code> and
-weigh in on ongoing discussions.</li>
+<li><strong>Open a <a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Bugzilla ticket</a></strong> describing what's wrong or
+confusing. For a typo or small correction, include the corrected
+text.</li>
+<li><strong>Email the <a href="index.html#ml">docs list</a></strong> with your idea or fix. A
+committer will apply small corrections for you.</li>
+<li><strong>Join the conversation</strong> by subscribing to the docs list and
+weighing in on ongoing discussions.</li>
 </ul>
-<h3 id="fast-path-for-small-fixes">Fast Path for Small Fixes<a class="headerlink" href="#fast-path-for-small-fixes" title="Permalink">&para;</a></h3>
-<p>You don't need a checkout to report a problem or suggest a fix. For typos or
-small corrections, just describe the fix in an email to
-<code>docs@httpd.apache.org</code>, or open a Bugzilla ticket with the corrected
-text. A committer will apply it for you.</p>
-<p>For anything more than a sentence or two, a pull request
-(described below) is preferred &mdash; it gives reviewers the full context of
-your change.</p>
-<h3 id="fix-and-improve-pull-requests">Fix and Improve (pull requests)<a class="headerlink" href="#fix-and-improve-pull-requests" title="Permalink">&para;</a></h3>
+<p>For anything more than a sentence or two, a pull request is preferred.
+It gives reviewers the full context of your change.</p>
+<h3 id="fix-and-improve">Fix and Improve<a class="headerlink" href="#fix-and-improve" title="Permalink">&para;</a></h3>
 <ul>
 <li>Fix typos, broken examples, or unclear explanations.</li>
 <li>Add missing configuration examples.</li>
 <li>Update outdated information.</li>
 <li>Improve the documentation for a module you know well.</li>
 </ul>
-<p>For these, you'll check out the docs with Git, make your changes, and
-open a pull request. See our <a href="git.html">Git workflow guide</a> for step-by-step
-instructions &mdash; it's straightforward even if you haven't used Git before.</p>
+<p>Check out the docs with Git, make your changes, and submit them. The
+<a href="git.html">Git workflow</a> guide has step-by-step instructions, and it's
+straightforward even if you haven't used Git before.</p>
 <h3 id="larger-contributions">Larger Contributions<a class="headerlink" href="#larger-contributions" title="Permalink">&para;</a></h3>
 <ul>
 <li>Write a new how-to or tutorial.</li>
@@ -141,53 +128,31 @@ instructions &mdash; it's straightforward even if you haven't used Git before.</
 <li>Translate documentation into another language (see the
 <a href="translations.html">translation guide</a>).</li>
 </ul>
-<p>For anything substantial, we recommend introducing yourself on the
-mailing list first. That way you can get feedback on your approach
-before investing a lot of time.</p>
+<p>For anything substantial, introduce yourself on the mailing list first.
+That way you can get feedback on your approach before investing a lot of
+time.</p>
 <h2 id="getting-set-up">Getting Set Up<a class="headerlink" href="#getting-set-up" title="Permalink">&para;</a></h2>
 <ol>
-<li><strong>Subscribe to the mailing list</strong> &mdash; Send email to
-<a href="mailto:docs-subscribe@httpd.apache.org">docs-subscribe@httpd.apache.org</a>.</li>
-<li><strong>Check out the source</strong> &mdash; Follow our <a href="git.html">Git instructions</a>.</li>
-<li><strong>Learn the format</strong> &mdash; Read about the
-<a href="docsformat.html">documentation XML format</a> and the
+<li><strong>Subscribe to the <a href="index.html#ml">docs mailing list</a>.</strong></li>
+<li><strong>Check out the source.</strong> Follow the <a href="git.html">Git workflow</a>.</li>
+<li><strong>Learn the format.</strong> Read the
+<a href="docsformat.html">documentation format</a> and the
 <a href="style-guide.html">style guide</a>.</li>
-<li><strong>Set up your tools</strong> &mdash; See <a href="tools.html">Tools for Contributors</a> for
-editor and workflow recommendations.</li>
+<li><strong>Set up your tools.</strong> See <a href="tools.html">Tools for Contributors</a>.</li>
 </ol>
 <h2 id="submitting-your-work">Submitting Your Work<a class="headerlink" href="#submitting-your-work" title="Permalink">&para;</a></h2>
-<p>The standard workflow is:</p>
-<ol>
-<li>Make your changes on a branch in your Git checkout.</li>
-<li>Push the branch to your fork of
-<a href="https://github.com/apache/httpd">apache/httpd</a>.</li>
-<li>Open a pull request against apache/httpd, including a brief
-description of what you changed and why. Set the <strong>base</strong> branch to
-<code>trunk</code>, or to <code>2.4.x</code> if your change is only for 2.4 (see
-<a href="git.html">Sending a Pull Request to the 2.4.x Branch</a>).</li>
-<li>Reference the <a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Bugzilla ticket</a>,
-if there is one.</li>
-</ol>
+<ul>
+<li><strong>Not a committer:</strong> fork, branch, and open a pull request. Pull
+requests are typically reviewed within a few days. See
+<a href="git.html#non-committers">Non-Committers: Fork, Branch, and Pull Request</a>.</li>
+<li><strong>Committer:</strong> commit directly, then others review (Commit Then
+Review). See <a href="git.html#committers">Committers: Commit Then Review</a>.</li>
+</ul>
 <p>Don't worry about getting everything perfect on the first try. We review
 all contributions and are happy to help you iterate.</p>
-<h2 id="communication-channels">Communication Channels<a class="headerlink" href="#communication-channels" title="Permalink">&para;</a></h2>
-<ul>
-<li><strong>Mailing list:</strong> <code>docs@httpd.apache.org</code>
-(<a href="mailto:docs-subscribe@httpd.apache.org">subscribe</a> |
-<a href="https://lists.apache.org/list.html?docs@httpd.apache.org">archives</a>)</li>
-<li><strong>IRC:</strong> #httpd on <a href="https://libera.chat/">irc.libera.chat</a></li>
-<li><strong>Bug tracker:</strong>
-<a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Bugzilla</a></li>
-</ul>
-<h2 id="the-xml-format">The XML Format<a class="headerlink" href="#the-xml-format" title="Permalink">&para;</a></h2>
-<p>The documentation is written in a custom XML format, transformed to HTML
-via XSLT. If you're not familiar with XML, don't let that stop you &mdash; it's
-quite readable, and the community will help you with markup questions.
-See the <a href="docsformat.html">documentation format</a> page for details, and
-the <a href="style-guide.html">style guide</a> for markup conventions.</p>
-<h2 id="translation-projects">Translation Projects<a class="headerlink" href="#translation-projects" title="Permalink">&para;</a></h2>
-<p>If you'd like to translate the documentation into another language, see
-the <a href="translations.html">translations page</a> for how to get started.</p>
+<h2 id="where-to-reach-us">Where to Reach Us<a class="headerlink" href="#where-to-reach-us" title="Permalink">&para;</a></h2>
+<p>The <a href="index.html#ml">docs mailing list</a>, <a href="index.html#irc">IRC</a>, and
+<a href="https://bz.apache.org/bugzilla/enter_bug.cgi?product=Apache%20httpd-2&amp;component=Documentation">Bugzilla</a> are the places to ask questions and report problems.</p>
 
             <!-- FOOTER -->
             <div id="footer">

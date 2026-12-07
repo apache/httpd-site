@@ -89,164 +89,82 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
         <div id="apcontents">
     <h1 id="tools-for-contributors">Tools for Contributors<a class="headerlink" href="#tools-for-contributors" title="Permalink">&para;</a></h1>
 <p>You don't need much to contribute to the Apache HTTP Server
-documentation &mdash; a text editor and Git will get you started. But the
-right tools can make the workflow smoother, especially if XML or Git
-are new to you.</p>
+documentation: a text editor and Git will get you started. The right
+tools can make the workflow smoother, especially if XML or Git are new
+to you.</p>
 <p>Everything here is optional. Use whatever works for you.</p>
+<p>For building, validating, and previewing the docs, see
+<a href="docsformat.html">Documentation Format and Build</a>.</p>
 <h2 id="text-editors">Text Editors<a class="headerlink" href="#text-editors" title="Permalink">&para;</a></h2>
 <p>The documentation is written in XML, so an editor with XML support
-makes life easier &mdash; syntax highlighting, auto-closing tags, and
+makes life easier. Syntax highlighting, auto-closing tags, and
 validation feedback help catch mistakes early.</p>
 <ul>
 <li><strong>VS Code</strong> with the
 <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml">XML extension</a>
-&mdash; good highlighting, schema validation, and auto-completion. Free and
+&mdash; highlighting, schema validation, and auto-completion. Free and
 cross-platform.</li>
-<li><strong>Emacs</strong> with <code>nxml-mode</code> &mdash; excellent built-in XML editing with
-real-time validation against the DTD. Ships with Emacs.</li>
-<li><strong>Vim</strong> with XML plugins (e.g., <code>vim-xml</code>, <code>xmledit</code>) &mdash; tag matching
-and completion for Vim users.</li>
-<li><strong>Any editor</strong> &mdash; the XML format is readable plain text. If you're
-comfortable in your editor, it will work fine.</li>
+<li><strong>Emacs</strong> with <code>nxml-mode</code> &mdash; built-in XML editing with real-time
+validation against the DTD.</li>
+<li><strong>Vim</strong> with XML plugins (for example <code>vim-xml</code>, <code>xmledit</code>) &mdash; tag
+matching and completion.</li>
+<li><strong>Any editor</strong> &mdash; the XML format is plain text. If you're comfortable
+in your editor, it will work.</li>
 </ul>
 <h2 id="version-control-clients">Version Control Clients<a class="headerlink" href="#version-control-clients" title="Permalink">&para;</a></h2>
-<p>The documentation source is in Git. The build tools are still checked
-out from Subversion, so you'll need both clients:</p>
+<p>The documentation source is in Git. The build tools are checked out
+from Subversion, so you need both clients:</p>
 <ul>
 <li><strong>Command-line git</strong> (recommended) &mdash; what our workflow documentation
-assumes. Ships with most Linux distributions; on macOS, install via
-Homebrew (<code>brew install git</code>) or the Xcode command-line tools; on
-Windows, use <a href="https://gitforwindows.org/">Git for Windows</a>.</li>
+assumes. On macOS, install via Homebrew (<code>brew install git</code>) or the
+Xcode command-line tools; on Windows, use
+<a href="https://gitforwindows.org/">Git for Windows</a>.</li>
 <li><strong>Command-line svn</strong> &mdash; needed once per tree, to check out the build
 tools. On macOS, install via Homebrew (<code>brew install svn</code>). On
-Windows, available via <a href="https://sliksvn.com/">SlikSVN</a> or
+Windows, use <a href="https://sliksvn.com/">SlikSVN</a> or
 <a href="https://tortoisesvn.net/">TortoiseSVN</a>.</li>
 </ul>
-<p>See the <a href="git.html">Git workflow page</a> for checkout and pull request
-instructions.</p>
-<h2 id="xml-validation">XML Validation<a class="headerlink" href="#xml-validation" title="Permalink">&para;</a></h2>
-<p>Always validate your XML before submitting. Malformed XML breaks the
-build for everyone.</p>
-<ul>
-<li>
-<p><strong>The Ant build targets</strong> &mdash; the official way. From your
-<code>docs/manual/build/</code> directory:</p>
-<pre><code>./build.sh validate-xml
-./build.sh validate-xhtml
-</code></pre>
-</li>
-<li>
-<p><strong>xmllint</strong> (from libxml2) &mdash; quick command-line validation:</p>
-<pre><code>xmllint --noout --valid docs/manual/mod/mod_rewrite.xml
-</code></pre>
-<p>Available on most systems (<code>brew install libxml2</code> on macOS, usually
-pre-installed on Linux).</p>
-</li>
-</ul>
-<h2 id="viewing-your-changes">Viewing Your Changes<a class="headerlink" href="#viewing-your-changes" title="Permalink">&para;</a></h2>
-<ul>
-<li>
-<p><strong>Browser XSLT</strong> &mdash; Firefox, Chrome, and Safari can render the XML files
-directly by applying the XSLT stylesheet, so you can open the <code>.xml</code>
-file in your browser for a quick preview. This is going away, however:
-Chrome removes XSLT in version 158 (November 17, 2026), and Firefox and
-Safari have announced plans to remove it as well. See the <a href="https://developer.chrome.com/docs/web-platform/deprecating-xslt">Chrome for
-Developers
-article</a>
-and the <a href="https://chromestatus.com/feature/4709671889534976">feature tracking
-entry</a>. This affects
-browser preview only; the documentation build still uses XSLT and is
-unaffected.</p>
-</li>
-<li>
-<p><strong>The Ant build</strong> &mdash; for the authoritative rendering, build the HTML:</p>
-<pre><code>cd docs/manual/build
-./build.sh
-</code></pre>
-<p>Then open the generated HTML files in your browser.</p>
-</li>
-</ul>
+<p>See the <a href="git.html">Git workflow</a> for checkout instructions.</p>
 <h2 id="diff-and-merge-tools">Diff and Merge Tools<a class="headerlink" href="#diff-and-merge-tools" title="Permalink">&para;</a></h2>
 <p>For comparing revisions and reviewing changes:</p>
 <ul>
-<li><strong>git diff</strong> &mdash; built into Git, always available. Produces unified
-diffs on the command line.</li>
-<li><strong>Meld</strong> &mdash; visual three-way diff/merge tool. Free, cross-platform.
-Excellent for comparing your translation against updated English
-source.</li>
-<li><strong>vimdiff</strong> &mdash; Vim's built-in diff mode. Fast and keyboard-driven.</li>
-<li><strong>Beyond Compare</strong> &mdash; commercial, but powerful for large comparison
-tasks.</li>
-<li><strong>VS Code</strong> &mdash; built-in diff viewer works well for side-by-side
-comparison of two files.</li>
+<li><strong>git diff</strong> &mdash; built into Git. Produces unified diffs on the command
+line.</li>
+<li><strong>Meld</strong> &mdash; visual three-way diff and merge tool. Free,
+cross-platform. Useful for comparing your translation against updated
+English source.</li>
+<li><strong>vimdiff</strong> &mdash; Vim's built-in diff mode.</li>
+<li><strong>Beyond Compare</strong> &mdash; commercial; handles large comparisons.</li>
+<li><strong>VS Code</strong> &mdash; the built-in diff viewer shows two files side by side.</li>
 </ul>
 <h2 id="regex-testing-for-mod_rewrite-docs">Regex Testing (for mod_rewrite docs)<a class="headerlink" href="#regex-testing-for-mod_rewrite-docs" title="Permalink">&para;</a></h2>
-<p>If you're working on <code>mod_rewrite</code> documentation, these tools help
-verify that regex examples are correct:</p>
+<p>If you work on <code>mod_rewrite</code> documentation, these tools help verify
+that regex examples are correct:</p>
 <ul>
 <li><strong><a href="https://regex101.com/">regex101.com</a></strong> &mdash; interactive regex tester
-with explanation. Select the PCRE2 flavor for httpd-compatible
-patterns.</li>
-<li><strong><a href="https://regexr.com/">RegExr</a></strong> &mdash; another visual regex tool with
-a good reference panel.</li>
-<li><strong>pcre2test</strong> &mdash; command-line PCRE2 testing. The definitive tool for
-verifying patterns exactly as httpd processes them.</li>
+with explanation. Select the PCRE2 flavor to match httpd.</li>
+<li><strong><a href="https://regexr.com/">RegExr</a></strong> &mdash; a visual regex tool with a
+reference panel.</li>
+<li><strong>pcre2test</strong> &mdash; command-line PCRE2 testing, for verifying patterns
+exactly as httpd processes them.</li>
 <li><strong><a href="https://github.com/pemistahl/grex">grex</a></strong> &mdash; generates regex
-patterns from example strings. Useful for verifying that a documented
-pattern matches what you expect.</li>
+patterns from example strings, to check that a documented pattern
+matches what you expect.</li>
 </ul>
 <h2 id="ai-assistants">AI Assistants<a class="headerlink" href="#ai-assistants" title="Permalink">&para;</a></h2>
-<p>AI coding assistants (GitHub Copilot, Claude, etc.) can help with XML
-markup if you're not familiar with the format &mdash; they're good at
-generating boilerplate tags, converting plain text to properly marked-up
-XML, and suggesting element structures.</p>
-<p><strong>However:</strong> Always review AI-generated markup carefully. These tools
-can produce plausible-looking but incorrect XML, use wrong element
-names, or miss project-specific conventions. Human review is always
-needed. When in doubt, check the <a href="style-guide.html">style guide</a>.</p>
+<p>AI coding assistants (GitHub Copilot, Claude, and others) can help with
+XML markup if you're not familiar with the format. They generate
+boilerplate tags, convert plain text to marked-up XML, and suggest
+element structures.</p>
+<p>Always review AI-generated markup. These tools can produce XML that
+looks right but uses wrong element names or misses project conventions.
+When in doubt, check the <a href="style-guide.html">style guide</a>.</p>
 <h2 id="apache-httpd-docs-mcp-server">Apache httpd Docs MCP Server<a class="headerlink" href="#apache-httpd-docs-mcp-server" title="Permalink">&para;</a></h2>
 <p>The <a href="https://github.com/rbowen/apache-httpd-docs-mcp">Apache httpd docs MCP server</a>
-lets you query the documentation programmatically &mdash; search directives,
+lets you query the documentation programmatically: search directives,
 look up module details, and browse pages via AI assistants or scripts.
-Useful for quickly finding related documentation when writing new
-content or checking cross-references.</p>
-<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permalink">&para;</a></h2>
-<table class="table">
-<thead>
-<tr>
-<th>Task</th>
-<th>Recommended Tool</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Editing XML</td>
-<td>VS Code + XML extension, Emacs nxml-mode, or Vim</td>
-</tr>
-<tr>
-<td>Version control</td>
-<td>Command-line git (plus svn for the build tools)</td>
-</tr>
-<tr>
-<td>Validating XML</td>
-<td><code>./build.sh validate-xml</code> or xmllint</td>
-</tr>
-<tr>
-<td>Previewing output</td>
-<td>Full Ant build (browser XSLT preview ends with Chrome 158)</td>
-</tr>
-<tr>
-<td>Comparing changes</td>
-<td>git diff, Meld, or vimdiff</td>
-</tr>
-<tr>
-<td>Testing regex</td>
-<td>regex101.com (PCRE2 mode)</td>
-</tr>
-<tr>
-<td>Querying docs</td>
-<td>Apache httpd docs MCP server</td>
-</tr></tbody></table>
+It helps when you look for related documentation or check
+cross-references.</p>
 
             <!-- FOOTER -->
             <div id="footer">
