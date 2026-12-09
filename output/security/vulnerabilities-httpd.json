@@ -3375,6 +3375,128 @@
         }
     },
     {
+        "CNA_private": {
+            "internal_references": [
+                "https://lists.apache.org/thread/<CACGny3jBvd=Yis7vF3mpV7w6isn8D8t=1nUwUWWSgQC7cCNtpw@mail.gmail.com>?<security.httpd.apache.org>"
+            ],
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.55",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Craig Young"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Use after free (race condition on shared apr_mmap_t state) in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 on all platforms allows an unauthenticated client to cause a denial of service (child process crash) via crafted HTTP/2 requests for content produced by an output filter such as mod_include, when EnableMMAP is on and H2CopyFiles is off.<div><br></div><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div>"
+                            }
+                        ],
+                        "value": "Use after free (race condition on shared apr_mmap_t state) in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 on all platforms allows an unauthenticated client to cause a denial of service (child process crash) via crafted HTTP/2 requests for content produced by an output filter such as mod_include, when EnableMMAP is on and H2CopyFiles is off.\n\n\nUsers are recommended to upgrade to version 2.4.71, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "moderate"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-416",
+                                "description": "CWE-416 Use after free",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-13T12:00:00.000Z",
+                        "value": "reported"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 5e79ccf5e04116caa4b6e276b7986f466dd8572b (GitHub PR #1188)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_http2 mmap() use-after-free",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-137884",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
         "data_type": "CVE",
         "data_format": "MITRE",
         "data_version": "4.0",
@@ -4426,6 +4548,140 @@
                 ]
             }
         }
+    },
+    {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.23",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Tristran Jones and Phil Brass with Atredis Partners"
+                    },
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Bartlomiej Dmitruk at striga.ai"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "<p><span>Race condition in mod_ssl in Apache HTTP Server 2.4.23 through 2.4.71 allows an unauthenticated client to bypass a per-directory or per-location SSLVerifyClient require setting, or cause a denial of service, via concurrent HTTP/2 requests on a single TLS 1.2 connection.</span></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>"
+                            }
+                        ],
+                        "value": "Race condition in mod_ssl in Apache HTTP Server 2.4.23 through 2.4.71 allows an unauthenticated client to bypass a per-directory or per-location SSLVerifyClient require setting, or cause a denial of service, via concurrent HTTP/2 requests on a single TLS 1.2 connection.\n\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "moderate"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-820",
+                                "description": "CWE-820 Missing synchronization",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    },
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-367",
+                                "description": "CWE-367 Time-of-check time-of-use (TOCTOU) race condition",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "UNKNOWN"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-09-30T12:00:00.000Z",
+                        "value": "reported"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by ffbc46378626afdcfe70940352a8398422020bc0 (GitHub PR #1187)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_ssl HTTP/2 per-location authentication bypass",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-106165",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
     },
     {
         "data_type": "CVE",
@@ -10905,6 +11161,250 @@
         }
     },
     {
+        "CNA_private": {
+            "internal_references": [
+                "https://lists.apache.org/thread/<CAPPYDrCtqaj8FxK3M56dFG4pXEcQQGORMAM7x9dL-9buekAt4g@mail.gmail.com>?<security.httpd.apache.org>"
+            ],
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.55",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Aviral Srivastava"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Reachable assertion in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process abort, dropping concurrent connections) via a crafted HTTP/2 connection that sends DATA for a stream reset after the client's own GOAWAY. GitHub releases of mod_http2 from v2.0.8 through v2.0.42 are vulnerable to this issue.<div><br></div><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div>"
+                            }
+                        ],
+                        "value": "Reachable assertion in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process abort, dropping concurrent connections) via a crafted HTTP/2 connection that sends DATA for a stream reset after the client's own GOAWAY. GitHub releases of mod_http2 from v2.0.8 through v2.0.42 are vulnerable to this issue.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "important"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-617",
+                                "description": "CWE-617 Reachable assertion",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-10-27T09:34:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 745c92ee391d70dafc746d50426a8007e4608fe4 (GitHub PR #1188)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_http2 assertion in stream setup",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-141404",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
+        "CNA_private": {
+            "internal_references": [
+                "https://lists.apache.org/thread/<CADherLkH7ynTarozzadEGzkj=JPYeozvZ8-EjPuxCn6NNoVKKA@mail.gmail.com>?<security.httpd.apache.org>"
+            ],
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.55",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "opopbear"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "<div>Race condition in the mod_http2 worker pool in Apache HTTP Server 2.4.55 through 2.4.71 allows a remote client to cause a denial of service (memory corruption and child process crash) via HTTP/2 request bursts timed to coincide with idle worker thread exit.&nbsp;GitHub releases of mod_http2 from v2.0.5 through v2.0.42 are affected.</div><br>Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+                            }
+                        ],
+                        "value": "Race condition in the mod_http2 worker pool in Apache HTTP Server 2.4.55 through 2.4.71 allows a remote client to cause a denial of service (memory corruption and child process crash) via HTTP/2 request bursts timed to coincide with idle worker thread exit.\u00a0GitHub releases of mod_http2 from v2.0.5 through v2.0.42 are affected.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "low"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-366",
+                                "description": "CWE-366 Race condition within a thread",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "UNKNOWN"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-25T08:34:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 45c2a5812245d851a4d44d82f63d8007dfddd564 (GitHub PR #1188)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_http2 race condition in allocator",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-138785",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
         "data_type": "CVE",
         "data_format": "MITRE",
         "data_version": "4.0",
@@ -17308,6 +17808,244 @@
         }
     },
     {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.0",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "sungbyeongchan"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Race condition enabling link following in htcacheclean in Apache HTTP Server 2.4.71 and earlier on Unix platforms allows a local user with write access to the cache directory to delete files outside the cache directory if the htcacheclean process is run as root.<div><br></div><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div>"
+                            }
+                        ],
+                        "value": "Race condition enabling link following in htcacheclean in Apache HTTP Server 2.4.71 and earlier on Unix platforms allows a local user with write access to the cache directory to delete files outside the cache directory if the htcacheclean process is run as root.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "low"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-363",
+                                "description": "CWE-363 Race condition enabling link following",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-10-31T11:33:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 5e6376343c9ab53435538b67328b0cf226252147 (GitHub PR #1191)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "htcacheclean escalation of privileges",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-130902",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.0",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Lee Hyojae"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "A race condition in the socache retrieval path of mod_authn_socache in Apache HTTP Server 2.4.x through 2.4.71 on all platforms allows an unauthenticated client to crash worker processes, and probabilistically bypass Basic/Digest authentication to protected resources, via concurrent requests that are not serialised against cache stores to the non-thread-safe shmcb or dbm socache providers.<div><br></div><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div>"
+                            }
+                        ],
+                        "value": "A race condition in the socache retrieval path of mod_authn_socache in Apache HTTP Server 2.4.x through 2.4.71 on all platforms allows an unauthenticated client to crash worker processes, and probabilistically bypass Basic/Digest authentication to protected resources, via concurrent requests that are not serialised against cache stores to the non-thread-safe shmcb or dbm socache providers.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "moderate"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-366",
+                                "description": "CWE-366 Race condition within a thread",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-12T12:00:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 5d7a81cdfd2e60470838c01fb15ea92ffb574492 (GitHub PR #1190)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_authn_socache race conditions",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-128881",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
         "data_type": "CVE",
         "data_format": "MITRE",
         "data_version": "4.0",
@@ -22707,6 +23445,128 @@
         }
     },
     {
+        "CNA_private": {
+            "internal_references": [
+                "https://lists.apache.org/thread/<CAPwhgrTOskRxoK7ne3aEYSJxeoddc61aVRPw8VYWbYEofGV6ZA@mail.gmail.com>?<security.httpd.apache.org>"
+            ],
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.20",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Yuqi Qiu and Xiang Li, Nankai University, AOSP Lab"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Improper certificate validation in mod_ssl in Apache HTTP Server 2.4.20 through 2.4.71 allows a client holding a certificate issued by a trusted CA to access a location restricted by a lower per-directory SSLVerifyDepth via a certificate chain longer than that depth allows.<div><br></div><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div>"
+                            }
+                        ],
+                        "value": "Improper certificate validation in mod_ssl in Apache HTTP Server 2.4.20 through 2.4.71 allows a client holding a certificate issued by a trusted CA to access a location restricted by a lower per-directory SSLVerifyDepth via a certificate chain longer than that depth allows.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "low"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-295",
+                                "description": "CWE-295 Improper certificate validation",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "UNKNOWN"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-16T09:24:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 132a033be85f764915ff8c5d3300da21464ed9d5 (GitHub PR #1187)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_ssl per-directory SSLVerifyDepth bypass",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-140065",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
         "data_type": "CVE",
         "data_format": "MITRE",
         "data_version": "4.0",
@@ -23852,6 +24712,127 @@
                 ]
             }
         }
+    },
+    {
+        "CNA_private": {
+            "emailed": null,
+            "owner": "httpd",
+            "projecturl": null,
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "dev@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.58",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "yuzi"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "<p><span>Incomplete cleanup in mod_http2 in Apache HTTP Server 2.4.58 through 2.4.71 leaves a stale reference to an HTTP/2 stream reset by the client before request processing starts.</span></p><p><span>This issue affects Apache HTTP Server: from 2.4.58 through 2.4.71.&nbsp;</span><span>GitHub releases of mod_http2 from&nbsp; v2.0.25 through v2.0.42 are affected.</span></p>"
+                            }
+                        ],
+                        "value": "Incomplete cleanup in mod_http2 in Apache HTTP Server 2.4.58 through 2.4.71 leaves a stale reference to an HTTP/2 stream reset by the client before request processing starts.\n\n\n\nThis issue affects Apache HTTP Server: from 2.4.58 through 2.4.71.\u00a0GitHub releases of mod_http2 from\u00a0 v2.0.25 through v2.0.42 are affected."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "low"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-459",
+                                "description": "CWE-459 Incomplete cleanup",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "UNKNOWN"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-06-05T12:00:00.000Z",
+                        "value": "reported"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by daf5e7bc862a1407ac3b65fdd2551dc121c8f91b (GitHub PR #1188)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_http2 Use-After-Free in nghttp2 user_data",
+                "x_generator": {
+                    "engine": "Vulnogram 0.2.0"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-58577",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.1"
     },
     {
         "data_type": "CVE",
@@ -26241,6 +27222,128 @@
         }
     },
     {
+        "CNA_private": {
+            "internal_references": [
+                "https://lists.apache.org/thread/<CACvXSWFi3isJtYdNUujt1_YbkR8agEoO20ZHRx=3CZ5VDLtOrA@mail.gmail.com>?<security.httpd.apache.org>"
+            ],
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.28",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Guy Moria, Factorial Security"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Race condition in the event MPM of Apache Software Foundation Apache HTTP Server 2.4.28 through 2.4.71 allows an unauthenticated remote client to trigger a use after free and crash a child process via sustained keep-alive connections that are closed while all worker threads are busy.<div><br></div><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div>"
+                            }
+                        ],
+                        "value": "Race condition in the event MPM of Apache Software Foundation Apache HTTP Server 2.4.28 through 2.4.71 allows an unauthenticated remote client to trigger a use after free and crash a child process via sustained keep-alive connections that are closed while all worker threads are busy.\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "moderate"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-416",
+                                "description": "CWE-416 Use after free",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-21T17:09:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by a36e4de2eca2c5052e519150ba5280c3dcd10fae (GitHub PR #1193)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "event MPM defer_linger_chain UAF",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-136280",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
         "data_type": "CVE",
         "data_format": "MITRE",
         "data_version": "4.0",
@@ -26754,6 +27857,125 @@
                 ]
             }
         }
+    },
+    {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.0",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "The Apache Software Foundation"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "<p> Incorrect authorization vulnerability in Apache HTTP Server's mod_authnz_ldap with both of \"AuthLDAPCompareDNOnServer  ON\" and \"Require ldap-dn\" configured.</p><p>This issue affects Apache HTTP Server: from 2.4.0 through 2.4.71.</p>"
+                            }
+                        ],
+                        "value": "Incorrect authorization vulnerability in Apache HTTP Server's mod_authnz_ldap with both of \"AuthLDAPCompareDNOnServer  ON\" and \"Require ldap-dn\" configured.\n\n\n\nThis issue affects Apache HTTP Server: from 2.4.0 through 2.4.71."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "low"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-863",
+                                "description": "CWE-863 Incorrect Authorization",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "UNKNOWN"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-08-11T12:00:00.000Z",
+                        "value": "reported"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by bef97571ff8655cbc450fb14b060095976177814 (GitHub PR #1192)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_authnz_ldap incorrect authorization with \"AuthLDAPCompareDNOnServer  ON\" and \"Require ldap-dn\"",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-135118",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
     },
     {
         "CVE_data_meta": {
@@ -28122,6 +29344,140 @@
                 "value": "2.4.54 released"
             }
         ]
+    },
+    {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.26",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Aviral Srivastava"
+                    },
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Stephan Zeisberg (Security Research Labs)"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "<p>Use after free in mod_ssl in Apache HTTP Server 2.4.26 through 2.4.71 allows a remote unauthenticated attacker to crash a child process, or to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity, via a client certificate sent after the HTTP/1.1 request that triggered a TLS 1.2 renegotiation or TLS 1.3 post-handshake authentication for a per-directory SSLVerifyClient has completed.</p>"
+                            }
+                        ],
+                        "value": "Use after free in mod_ssl in Apache HTTP Server 2.4.26 through 2.4.71 allows a remote unauthenticated attacker to crash a child process, or to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity, via a client certificate sent after the HTTP/1.1 request that triggered a TLS 1.2 renegotiation or TLS 1.3 post-handshake authentication for a per-directory SSLVerifyClient has completed."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "important"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-416",
+                                "description": "CWE-416 Use after free",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    },
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-295",
+                                "description": "CWE-295 Improper certificate validation",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-10-27T12:00:00.000Z",
+                        "value": "reported"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 3223ae017bad2f5b205216213e72be7ae90ce378 (GitHub PR #1187)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_ssl: use after free affecting ssl_callback_SSLVerify with per-directory SSLVerifyClient",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-121991",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
     },
     {
         "data_type": "CVE",
@@ -31422,6 +32778,128 @@
     },
     {
         "CNA_private": {
+            "internal_references": [
+                "https://lists.apache.org/thread/<EB75209E-CE69-4D96-9507-7E31273AE093@striga.ai>?<security.httpd.apache.org>"
+            ],
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.17",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Bartlomiej Dmitruk at striga.ai"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address.&nbsp;Only servers with HTTP/2 enabled in a configuration which performs reverse DNS lookups of the client address (such as \"Require host\" or \"HostnameLookups On\") are affected.&nbsp;<span>All releases of mod_http2 from GitHub are affected by this issue.</span><div><div><br><div>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</div></div></div>"
+                            }
+                        ],
+                        "value": "Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address.\u00a0Only servers with HTTP/2 enabled in a configuration which performs reverse DNS lookups of the client address (such as \"Require host\" or \"HostnameLookups On\") are affected.\u00a0All releases of mod_http2 from GitHub are affected by this issue.\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "critical"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-820",
+                                "description": "CWE-820 Missing synchronization",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-24T13:10:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 2bdd1d8a4be2c35a35a0d4267e545e21c10e4571 (GitHub PR #1188)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_http2 RCE via host name lookups",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-137827",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
+    },
+    {
+        "CNA_private": {
             "emailed": "yes",
             "owner": "httpd",
             "projecturl": "https://httpd.apache.org/",
@@ -31545,6 +33023,135 @@
         },
         "dataType": "CVE_RECORD",
         "dataVersion": "5.1"
+    },
+    {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.17",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Simon Scannell and Anthony Weems of the Google Cloud Vulnerability Research team"
+                    },
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "Adam Kues, Assetnote"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "Use after free in mod_ssl in Apache Software Foundation Apache HTTP Server 2.4.17 through 2.4.71 on all platforms allows an unauthenticated client to crash a child process or possibly execute arbitrary code via a TLS protocol error sent on an HTTP/2 connection while requests are in progress."
+                            }
+                        ],
+                        "value": "Use after free in mod_ssl in Apache Software Foundation Apache HTTP Server 2.4.17 through 2.4.71 on all platforms allows an unauthenticated client to crash a child process or possibly execute arbitrary code via a TLS protocol error sent on an HTTP/2 connection while requests are in progress."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "important"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-416",
+                                "description": "CWE-416 Use after free",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-05T13:09:00.000Z",
+                        "value": "Report received (Google)"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-11-17T16:58:00.000Z",
+                        "value": "Report received (Assetnote)"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by 8c197121a5f6eb4471b95ff2871ef4f5dff08c76 (GitHub PR #1187)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_ssl UAF in connection shutdown with HTTP/2",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-130807",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
     },
     {
         "containers": {
@@ -33782,6 +35389,125 @@
                 ]
             }
         }
+    },
+    {
+        "CNA_private": {
+            "owner": "httpd",
+            "state": "DRAFT",
+            "todo": [],
+            "type": "unsure",
+            "userslist": "announce@httpd.apache.org"
+        },
+        "containers": {
+            "cna": {
+                "affected": [
+                    {
+                        "defaultStatus": "unaffected",
+                        "product": "Apache HTTP Server",
+                        "vendor": "Apache Software Foundation",
+                        "versions": [
+                            {
+                                "lessThanOrEqual": "2.4.71",
+                                "status": "affected",
+                                "version": "2.4.47",
+                                "versionType": "semver"
+                            }
+                        ]
+                    }
+                ],
+                "credits": [
+                    {
+                        "lang": "en",
+                        "type": "finder",
+                        "value": "yyanyan1211 (GitHub/yyanyan1211)"
+                    }
+                ],
+                "descriptions": [
+                    {
+                        "lang": "en",
+                        "supportingMedia": [
+                            {
+                                "base64": false,
+                                "type": "text/html",
+                                "value": "<div>NULL pointer dereference in mod_http2 in Apache HTTP Server 2.4.47 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process crash) via an HTTP/2 request whose :method pseudo-header field exceeds LimitRequestLine and is not the first field of the header block. GitHub releases of mod_http2 from v1.15.17 through v2.0.42 are vulnerable to this issue.</div><div><br></div>Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+                            }
+                        ],
+                        "value": "NULL pointer dereference in mod_http2 in Apache HTTP Server 2.4.47 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process crash) via an HTTP/2 request whose :method pseudo-header field exceeds LimitRequestLine and is not the first field of the header block. GitHub releases of mod_http2 from v1.15.17 through v2.0.42 are vulnerable to this issue.\n\n\n\n\nUsers are recommended to upgrade to version 2.4.72, which fixes this issue."
+                    }
+                ],
+                "metrics": [
+                    {
+                        "other": {
+                            "content": {
+                                "text": "important"
+                            },
+                            "type": "Textual description of severity"
+                        },
+                        "scenarios": [
+                            {
+                                "lang": "en",
+                                "value": "GENERAL"
+                            }
+                        ]
+                    }
+                ],
+                "problemTypes": [
+                    {
+                        "descriptions": [
+                            {
+                                "cweId": "CWE-476",
+                                "description": "CWE-476 NULL pointer dereference",
+                                "lang": "en",
+                                "type": "CWE"
+                            }
+                        ]
+                    }
+                ],
+                "providerMetadata": {
+                    "orgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09"
+                },
+                "references": [
+                    {
+                        "tags": [
+                            "vendor-advisory"
+                        ],
+                        "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+                    }
+                ],
+                "source": {
+                    "discovery": "EXTERNAL"
+                },
+                "timeline": [
+                    {
+                        "lang": "en",
+                        "time": "2026-11-25T06:35:00.000Z",
+                        "value": "Report received"
+                    },
+                    {
+                        "lang": "en",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "fixed in 2.4.x by a79750d221ac6188cd958a7151c6e094ecc1ac2c (GitHub PR #1188)"
+                    },
+                    {
+                        "lang": "eng",
+                        "time": "2026-12-09T12:00:00.000Z",
+                        "value": "2.4.72 released"
+                    }
+                ],
+                "title": "mod_http2 method pseudo-header NULL pointer dereference",
+                "x_generator": {
+                    "engine": "Vulnogram 1.0.3"
+                }
+            }
+        },
+        "cveMetadata": {
+            "assignerOrgId": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+            "cveId": "CVE-2026-138782",
+            "serial": 1,
+            "state": "PUBLISHED"
+        },
+        "dataType": "CVE_RECORD",
+        "dataVersion": "5.0"
     },
     {
         "data_type": "CVE",

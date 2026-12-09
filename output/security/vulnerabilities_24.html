@@ -93,9 +93,10 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
 <p>Please send comments or corrections for these vulnerabilities to the <a href="/security_report.html">Security Team</a>.</p> <br/>
 <p><em>The initial GA release, Apache httpd 2.4.1, includes fixes for all vulnerabilities which have been resolved in Apache httpd 2.2.22 and all older releases.  Consult the <a href="vulnerabilities_22.html">Apache httpd 2.2 vulnerabilities list</a> for more information.</em></p><br/>
 <nav aria-label="Releases on this page" class="cve-index">
-<p class="cve-recent">Recent releases: <a href="#2.4.71">2.4.71</a> (Nov 2026, 3 CVEs) &middot; <a href="#2.4.69">2.4.69</a> (Oct 2026, 20 CVEs) &middot; <a href="#2.4.68">2.4.68</a> (Jun 2026, 13 CVEs) &middot; <a href="#2.4.67">2.4.67</a> (May 2026, 11 CVEs) &middot; <a href="#2.4.66">2.4.66</a> (Dec 2025, 5 CVEs)</p>
-<details><summary>All 44 releases</summary>
+<p class="cve-recent">Recent releases: <a href="#2.4.72">2.4.72</a> (Dec 2026, 14 CVEs) &middot; <a href="#2.4.71">2.4.71</a> (Nov 2026, 3 CVEs) &middot; <a href="#2.4.69">2.4.69</a> (Oct 2026, 20 CVEs) &middot; <a href="#2.4.68">2.4.68</a> (Jun 2026, 13 CVEs) &middot; <a href="#2.4.67">2.4.67</a> (May 2026, 11 CVEs)</p>
+<details><summary>All 45 releases</summary>
 <ul>
+<li><a href="#2.4.72">2.4.72</a> (Dec 2026, 14 CVEs)</li>
 <li><a href="#2.4.71">2.4.71</a> (Nov 2026, 3 CVEs)</li>
 <li><a href="#2.4.69">2.4.69</a> (Oct 2026, 20 CVEs)</li>
 <li><a href="#2.4.68">2.4.68</a> (Jun 2026, 13 CVEs)</li>
@@ -143,6 +144,150 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
 </ul>
 </details>
 </nav>
+<h1 id="2.4.72">Fixed in Apache HTTP Server 2.4.72</h1>
+<p class="cve-summary">Released <time datetime="2026-12-09">2026-12-09</time> &middot; <strong>14 CVEs</strong>: <strong>1</strong> critical, <strong>4</strong> important, <strong>4</strong> moderate, <strong>5</strong> low</p>
+<dl class="cve-list">
+<dt><h3 id="CVE-2026-137827"><a href="https://www.cve.org/CVERecord?id=CVE-2026-137827">CVE-2026-137827</a> (critical): <name name="CVE-2026-137827">mod_http2 RCE via host name lookups</name>
+<a class="headerlink" href="#CVE-2026-137827" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address.&nbsp;Only servers with HTTP/2 enabled in a configuration which performs reverse DNS lookups of the client address (such as "Require host" or "HostnameLookups On") are affected.&nbsp;All releases of mod_http2 from GitHub are affected by this issue.</p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: Bartlomiej Dmitruk at striga.ai</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-11-24</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/2bdd1d8a4be2c35a35a0d4267e545e21c10e4571"><code>2bdd1d8</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.17 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-121991"><a href="https://www.cve.org/CVERecord?id=CVE-2026-121991">CVE-2026-121991</a> (important): <name name="CVE-2026-121991">mod_ssl: use after free affecting ssl_callback_SSLVerify with per-directory SSLVerifyClient</name>
+<a class="headerlink" href="#CVE-2026-121991" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Use after free in mod_ssl in Apache HTTP Server 2.4.26 through 2.4.71 allows a remote unauthenticated attacker to crash a child process, or to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity, via a client certificate sent after the HTTP/1.1 request that triggered a TLS 1.2 renegotiation or TLS 1.3 post-handshake authentication for a per-directory SSLVerifyClient has completed.</p>
+<p>Acknowledgements:</p>
+<ul>
+<li>finder: Aviral Srivastava</li>
+<li>finder: Stephan Zeisberg (Security Research Labs)</li>
+</ul>
+<table class="table"><tr><td class="cve-header">Reported to security team</td><td class="cve-value">2026-10-27</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/3223ae017bad2f5b205216213e72be7ae90ce378"><code>3223ae0</code></a> (<a href="https://github.com/apache/httpd/pull/1187">PR #1187</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.26 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-130807"><a href="https://www.cve.org/CVERecord?id=CVE-2026-130807">CVE-2026-130807</a> (important): <name name="CVE-2026-130807">mod_ssl UAF in connection shutdown with HTTP/2</name>
+<a class="headerlink" href="#CVE-2026-130807" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Use after free in mod_ssl in Apache Software Foundation Apache HTTP Server 2.4.17 through 2.4.71 on all platforms allows an unauthenticated client to crash a child process or possibly execute arbitrary code via a TLS protocol error sent on an HTTP/2 connection while requests are in progress.</p>
+<p>Acknowledgements:</p>
+<ul>
+<li>finder: Simon Scannell and Anthony Weems of the Google Cloud Vulnerability Research team</li>
+<li>finder: Adam Kues, Assetnote</li>
+</ul>
+<table class="table"><tr><td class="cve-header">Report received (Google)</td><td class="cve-value">2026-11-05</td></tr>
+<tr><td class="cve-header">Report received (Assetnote)</td><td class="cve-value">2026-11-17</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/8c197121a5f6eb4471b95ff2871ef4f5dff08c76"><code>8c19712</code></a> (<a href="https://github.com/apache/httpd/pull/1187">PR #1187</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.17 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-138782"><a href="https://www.cve.org/CVERecord?id=CVE-2026-138782">CVE-2026-138782</a> (important): <name name="CVE-2026-138782">mod_http2 method pseudo-header NULL pointer dereference</name>
+<a class="headerlink" href="#CVE-2026-138782" title="Permanent link">&para;</a></h3></dt>
+<dd><p>NULL pointer dereference in mod_http2 in Apache HTTP Server 2.4.47 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process crash) via an HTTP/2 request whose :method pseudo-header field exceeds LimitRequestLine and is not the first field of the header block. GitHub releases of mod_http2 from v1.15.17 through v2.0.42 are vulnerable to this issue.</p><p></p><p></p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: yyanyan1211 (GitHub/yyanyan1211)</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-11-25</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/a79750d221ac6188cd958a7151c6e094ecc1ac2c"><code>a79750d</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.47 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-141404"><a href="https://www.cve.org/CVERecord?id=CVE-2026-141404">CVE-2026-141404</a> (important): <name name="CVE-2026-141404">mod_http2 assertion in stream setup</name>
+<a class="headerlink" href="#CVE-2026-141404" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Reachable assertion in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process abort, dropping concurrent connections) via a crafted HTTP/2 connection that sends DATA for a stream reset after the client's own GOAWAY. GitHub releases of mod_http2 from v2.0.8 through v2.0.42 are vulnerable to this issue.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: Aviral Srivastava</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-10-27</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/745c92ee391d70dafc746d50426a8007e4608fe4"><code>745c92e</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.55 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-106165"><a href="https://www.cve.org/CVERecord?id=CVE-2026-106165">CVE-2026-106165</a> (moderate): <name name="CVE-2026-106165">mod_ssl HTTP/2 per-location authentication bypass</name>
+<a class="headerlink" href="#CVE-2026-106165" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Race condition in mod_ssl in Apache HTTP Server 2.4.23 through 2.4.71 allows an unauthenticated client to bypass a per-directory or per-location SSLVerifyClient require setting, or cause a denial of service, via concurrent HTTP/2 requests on a single TLS 1.2 connection.</p><p></p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements:</p>
+<ul>
+<li>finder: Tristran Jones and Phil Brass with Atredis Partners</li>
+<li>finder: Bartlomiej Dmitruk at striga.ai</li>
+</ul>
+<table class="table"><tr><td class="cve-header">Reported to security team</td><td class="cve-value">2026-09-30</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/ffbc46378626afdcfe70940352a8398422020bc0"><code>ffbc463</code></a> (<a href="https://github.com/apache/httpd/pull/1187">PR #1187</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.23 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-128881"><a href="https://www.cve.org/CVERecord?id=CVE-2026-128881">CVE-2026-128881</a> (moderate): <name name="CVE-2026-128881">mod_authn_socache race conditions</name>
+<a class="headerlink" href="#CVE-2026-128881" title="Permanent link">&para;</a></h3></dt>
+<dd><p>A race condition in the socache retrieval path of mod_authn_socache in Apache HTTP Server 2.4.x through 2.4.71 on all platforms allows an unauthenticated client to crash worker processes, and probabilistically bypass Basic/Digest authentication to protected resources, via concurrent requests that are not serialised against cache stores to the non-thread-safe shmcb or dbm socache providers.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: Lee Hyojae</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-11-12</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/5d7a81cdfd2e60470838c01fb15ea92ffb574492"><code>5d7a81c</code></a> (<a href="https://github.com/apache/httpd/pull/1190">PR #1190</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.0 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-136280"><a href="https://www.cve.org/CVERecord?id=CVE-2026-136280">CVE-2026-136280</a> (moderate): <name name="CVE-2026-136280">event MPM defer_linger_chain UAF</name>
+<a class="headerlink" href="#CVE-2026-136280" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Race condition in the event MPM of Apache Software Foundation Apache HTTP Server 2.4.28 through 2.4.71 allows an unauthenticated remote client to trigger a use after free and crash a child process via sustained keep-alive connections that are closed while all worker threads are busy.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: Guy Moria, Factorial Security</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-11-21</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/a36e4de2eca2c5052e519150ba5280c3dcd10fae"><code>a36e4de</code></a> (<a href="https://github.com/apache/httpd/pull/1193">PR #1193</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.28 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-137884"><a href="https://www.cve.org/CVERecord?id=CVE-2026-137884">CVE-2026-137884</a> (moderate): <name name="CVE-2026-137884">mod_http2 mmap() use-after-free</name>
+<a class="headerlink" href="#CVE-2026-137884" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Use after free (race condition on shared apr_mmap_t state) in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 on all platforms allows an unauthenticated client to cause a denial of service (child process crash) via crafted HTTP/2 requests for content produced by an output filter such as mod_include, when EnableMMAP is on and H2CopyFiles is off.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.71, which fixes this issue.</p>
+<p>Acknowledgements: finder: Craig Young</p>
+<table class="table"><tr><td class="cve-header">Reported to security team</td><td class="cve-value">2026-11-13</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/5e79ccf5e04116caa4b6e276b7986f466dd8572b"><code>5e79ccf</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.55 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-58577"><a href="https://www.cve.org/CVERecord?id=CVE-2026-58577">CVE-2026-58577</a> (low): <name name="CVE-2026-58577">mod_http2 Use-After-Free in nghttp2 user_data</name>
+<a class="headerlink" href="#CVE-2026-58577" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Incomplete cleanup in mod_http2 in Apache HTTP Server 2.4.58 through 2.4.71 leaves a stale reference to an HTTP/2 stream reset by the client before request processing starts.</p><p></p><p></p><p></p><p>This issue affects Apache HTTP Server: from 2.4.58 through 2.4.71.&nbsp;GitHub releases of mod_http2 from&nbsp; v2.0.25 through v2.0.42 are affected.</p>
+<p>Acknowledgements: finder: yuzi</p>
+<table class="table"><tr><td class="cve-header">Reported to security team</td><td class="cve-value">2026-06-05</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/daf5e7bc862a1407ac3b65fdd2551dc121c8f91b"><code>daf5e7b</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.58 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-130902"><a href="https://www.cve.org/CVERecord?id=CVE-2026-130902">CVE-2026-130902</a> (low): <name name="CVE-2026-130902">htcacheclean escalation of privileges</name>
+<a class="headerlink" href="#CVE-2026-130902" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Race condition enabling link following in htcacheclean in Apache HTTP Server 2.4.71 and earlier on Unix platforms allows a local user with write access to the cache directory to delete files outside the cache directory if the htcacheclean process is run as root.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: sungbyeongchan</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-10-31</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/5e6376343c9ab53435538b67328b0cf226252147"><code>5e63763</code></a> (<a href="https://github.com/apache/httpd/pull/1191">PR #1191</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.0 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-135118"><a href="https://www.cve.org/CVERecord?id=CVE-2026-135118">CVE-2026-135118</a> (low): <name name="CVE-2026-135118">mod_authnz_ldap incorrect authorization with "AuthLDAPCompareDNOnServer  ON" and "Require ldap-dn"</name>
+<a class="headerlink" href="#CVE-2026-135118" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Incorrect authorization vulnerability in Apache HTTP Server's mod_authnz_ldap with both of "AuthLDAPCompareDNOnServer  ON" and "Require ldap-dn" configured.</p><p></p><p></p><p></p><p>This issue affects Apache HTTP Server: from 2.4.0 through 2.4.71.</p>
+<p>Acknowledgements: finder: The Apache Software Foundation</p>
+<table class="table"><tr><td class="cve-header">Reported to security team</td><td class="cve-value">2026-08-11</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/bef97571ff8655cbc450fb14b060095976177814"><code>bef9757</code></a> (<a href="https://github.com/apache/httpd/pull/1192">PR #1192</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.0 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-138785"><a href="https://www.cve.org/CVERecord?id=CVE-2026-138785">CVE-2026-138785</a> (low): <name name="CVE-2026-138785">mod_http2 race condition in allocator</name>
+<a class="headerlink" href="#CVE-2026-138785" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Race condition in the mod_http2 worker pool in Apache HTTP Server 2.4.55 through 2.4.71 allows a remote client to cause a denial of service (memory corruption and child process crash) via HTTP/2 request bursts timed to coincide with idle worker thread exit.&nbsp;GitHub releases of mod_http2 from v2.0.5 through v2.0.42 are affected.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: opopbear</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-11-25</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/45c2a5812245d851a4d44d82f63d8007dfddd564"><code>45c2a58</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.55 through 2.4.71</td></tr>
+</table></dd>
+<dt><h3 id="CVE-2026-140065"><a href="https://www.cve.org/CVERecord?id=CVE-2026-140065">CVE-2026-140065</a> (low): <name name="CVE-2026-140065">mod_ssl per-directory SSLVerifyDepth bypass</name>
+<a class="headerlink" href="#CVE-2026-140065" title="Permanent link">&para;</a></h3></dt>
+<dd><p>Improper certificate validation in mod_ssl in Apache HTTP Server 2.4.20 through 2.4.71 allows a client holding a certificate issued by a trusted CA to access a location restricted by a lower per-directory SSLVerifyDepth via a certificate chain longer than that depth allows.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
+<p>Acknowledgements: finder: Yuqi Qiu and Xiang Li, Nankai University, AOSP Lab</p>
+<table class="table"><tr><td class="cve-header">Report received</td><td class="cve-value">2026-11-16</td></tr>
+<tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/132a033be85f764915ff8c5d3300da21464ed9d5"><code>132a033</code></a> (<a href="https://github.com/apache/httpd/pull/1187">PR #1187</a>)</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Update 2.4.72 released</td><td class="cve-value">2026-12-09</td></tr>
+<tr><td class="cve-header">Affects</td><td class="cve-value">2.4.20 through 2.4.71</td></tr>
+</table></dd>
+</dl>
+<p class="cve-backtop"><a href="#apcontents">&uarr; Back to top</a></p>
 <h1 id="2.4.71">Fixed in Apache HTTP Server 2.4.71</h1>
 <p class="cve-summary">Released <time datetime="2026-11-11">2026-11-11</time> &middot; <strong>3 CVEs</strong>: <strong>1</strong> critical, <strong>1</strong> important, <strong>1</strong> low</p>
 <dl class="cve-list">
