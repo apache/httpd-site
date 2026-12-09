@@ -234,7 +234,7 @@ h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover
 </table></dd>
 <dt><h3 id="CVE-2026-137884"><a href="https://www.cve.org/CVERecord?id=CVE-2026-137884">CVE-2026-137884</a> (moderate): <name name="CVE-2026-137884">mod_http2 mmap() use-after-free</name>
 <a class="headerlink" href="#CVE-2026-137884" title="Permanent link">&para;</a></h3></dt>
-<dd><p>Use after free (race condition on shared apr_mmap_t state) in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 on all platforms allows an unauthenticated client to cause a denial of service (child process crash) via crafted HTTP/2 requests for content produced by an output filter such as mod_include, when EnableMMAP is on and H2CopyFiles is off.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.71, which fixes this issue.</p>
+<dd><p>Use after free (race condition on shared apr_mmap_t state) in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 on all platforms allows an unauthenticated client to cause a denial of service (child process crash) via crafted HTTP/2 requests for content produced by an output filter such as mod_include, when EnableMMAP is on and H2CopyFiles is off.</p><p></p><p></p><p>Users are recommended to upgrade to version 2.4.72, which fixes this issue.</p>
 <p>Acknowledgements: finder: Craig Young</p>
 <table class="table"><tr><td class="cve-header">Reported to security team</td><td class="cve-value">2026-11-13</td></tr>
 <tr><td class="cve-header">fixed in 2.4.x by <a href="https://github.com/apache/httpd/commit/5e79ccf5e04116caa4b6e276b7986f466dd8572b"><code>5e79ccf</code></a> (<a href="https://github.com/apache/httpd/pull/1188">PR #1188</a>)</td><td class="cve-value">2026-12-09</td></tr>
